@@ -38,7 +38,7 @@ npm ci --ignore-scripts --legacy-peer-deps --cache /tmp/solo-bench-npm-cache
 npm run dev
 ```
 
-把 `case/01-chatbot/TASK.md`、`SETUP.md` 和候选源码交给 coding agent。盲测时把 `grader/` 放在它无法读取的独立环境；仅目录分开不能保证隔离。不可在只读基线 `source/` 中安装依赖或改代码。`source.sha256.json` 锁定当前设计衍生基线；固定的上游 commit 仅用于追溯来源。
+把 `case/01-chatbot/TASK.md`、`SETUP.md` 和候选源码交给 coding agent。盲测时把 `grader/` 放在它无法读取的独立环境；仅目录分开不能保证隔离。不可在只读基线 `source/` 中安装依赖或改代码。 `create-candidate.py` 会先按所选用例的清单校验基线；发现缺失、改动或额外文件时拒绝创建副本。已有候选不受影响。`source.sha256.json` 锁定当前设计衍生基线；固定的上游 commit 仅用于追溯来源。
 
 ## 2. 统一启动评分
 
