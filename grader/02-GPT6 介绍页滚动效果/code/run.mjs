@@ -5,6 +5,7 @@ import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {fingerprint} from '../../shared/core.mjs';
 import {decodePng,blueCoverage} from './png.mjs';
+import {captureMotion} from './capture.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const name='02-GPT6 介绍页滚动效果';
@@ -44,7 +45,7 @@ async function sectionPhase(p,id,ratio,settle=700){
   await p.evaluate(({id,ratio})=>{document.documentElement.style.scrollBehavior='auto';const e=document.querySelector('[data-effect-id="'+id+'"]');if(!e)throw Error('Missing public effect hook '+id);scrollTo({top:scrollY+e.getBoundingClientRect().top-innerHeight*ratio,behavior:'instant'});},{id,ratio});
   await p.waitForTimeout(settle);
 }
-async function shot(p,name){const file=name+'.png';await p.screenshot({path:path.join(output,file),animations:'disabled'});return file;}
+async function shot(p,name){const file=name+'.png';await captureMotion(p,{path:path.join(output,file)});return file;}
 async function titleMetric(p){return p.evaluate(()=>{
   const anchor=document.querySelector('[data-title-anchor]'),fixed=document.querySelector('[data-title-fixed]'),phrase=document.querySelector('[data-title-phrase]'),pointer=document.querySelector('[data-title-pointer]'),body=document.querySelector('[data-static-body]');
   if(!anchor||!fixed||!phrase||!pointer||!body)throw Error('Title observation hooks missing');
@@ -68,7 +69,7 @@ async function titleMetric(p){return p.evaluate(()=>{
   return {anchorRatio:anchorBox.top/innerHeight,textX,textY,textAngle,layoutGap:pLayout.x-fixedBox.right,phraseWidth:phrase.offsetWidth,phraseHeight:phrase.offsetHeight,fontSize:parseFloat(phraseStyle.fontSize),bodyRelativeTop:bodyBox.top-anchorBox.top,bodyTransform:getComputedStyle(body).transform,pointerX,pointerY,pointerAngle:cursorAngle,pointerScale,pointerOpacity:Number(pointerStyle.opacity),pointerDisplay:pointerStyle.display,pointerBox:pointerBox.toJSON(),contactDistance:Math.hypot(pointerX-contactX,pointerY-contactY),fixedBox:fixedBox.toJSON(),phraseBox:phraseBox.toJSON()};
 });}
 async function lineBoxes(p,id){return p.evaluate(id=>{const root=document.querySelector('[data-effect-id="'+id+'"]'),copy=root?.querySelector('.highlight-copy')||root;if(!copy)throw Error('Missing highlight target '+id);const walker=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT),rects=[];while(walker.nextNode()){const text=walker.currentNode;if(!text.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(text);for(const r of range.getClientRects())if(r.width>2&&r.height>5)rects.push({x:r.left,right:r.right,y:r.top,height:r.height});}const rows=[];for(const r of rects){const row=rows.find(line=>Math.abs(line.y-r.y)<3);if(row){row.x=Math.min(row.x,r.x);row.right=Math.max(row.right,r.right);row.height=Math.max(row.height,r.height);}else rows.push({...r});}return rows.sort((a,b)=>a.y-b.y);},id);}
-async function selection(p,id){const lines=await lineBoxes(p,id),png=decodePng(await p.screenshot({animations:'disabled'}));const coverage=lines.map(line=>blueCoverage(png,line));return {lines,coverage,total:coverage.length?coverage.reduce((a,b)=>a+b,0)/coverage.length:0};}
+async function selection(p,id){const lines=await lineBoxes(p,id),png=decodePng(await captureMotion(p));const coverage=lines.map(line=>blueCoverage(png,line));return {lines,coverage,total:coverage.length?coverage.reduce((a,b)=>a+b,0)/coverage.length:0};}
 function renderedDifference(beforeImage,afterImage,box){const a=decodePng(beforeImage),b=decodePng(afterImage);if(a.width!==b.width||a.height!==b.height)throw Error('Pixel evidence dimensions mismatch');const x0=Math.max(0,Math.floor(box.x-3)),x1=Math.min(a.width,Math.ceil(box.right+3)),y0=Math.max(0,Math.floor(box.y-3)),y1=Math.min(a.height,Math.ceil(box.bottom+3));let changed=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*a.width+x)*a.channels,j=(y*b.width+x)*b.channels;if(Math.abs(a.pixels[i]-b.pixels[j])+Math.abs(a.pixels[i+1]-b.pixels[j+1])+Math.abs(a.pixels[i+2]-b.pixels[j+2])>75)changed++;}return changed;}
 
 try{
@@ -119,8 +120,8 @@ try{
     for(const i of [3,4,5,6,7])assert(samples[i].pointerOpacity>.8&&samples[i].contactDistance<27,'Pointer loses contact with moving title at stage '+i);
     assert(samples[8].textX<7&&samples[8].pointerOpacity>.8&&samples[8].pointerScale>.94,'Pointer releases before text returns or never restores size');
     assert(samples[10].textX<7&&samples[10].pointerOpacity<.15&&samples[10].pointerY<samples[8].pointerY-15,'Pointer does not leave up-right after release');
-    await titlePhase(page,.938264);await titlePhase(page,.822015);const forward=await titleMetric(page),painted=await page.screenshot({animations:'disabled'});const screenshot=await shot(page,'title-pointer-contact');
-    await page.evaluate(()=>document.querySelector('[data-title-pointer]').style.visibility='hidden');const hidden=await page.screenshot({animations:'disabled'});await page.evaluate(()=>document.querySelector('[data-title-pointer]').style.visibility='');
+    await titlePhase(page,.938264);await titlePhase(page,.822015);const forward=await titleMetric(page),painted=await captureMotion(page);const screenshot=await shot(page,'title-pointer-contact');
+    await page.evaluate(()=>document.querySelector('[data-title-pointer]').style.visibility='hidden');const hidden=await captureMotion(page);await page.evaluate(()=>document.querySelector('[data-title-pointer]').style.visibility='');
     const paintedPixelCount=renderedDifference(painted,hidden,forward.pointerBox);
     await titlePhase(page,.572346);await titlePhase(page,.822015);const reverse=await titleMetric(page);
     report.measurements.title_pointer={samples,forward,reverse,paintedPixelCount};
