@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。包含 `01-chatbot` 移动端适配题、`02-GPT6 介绍页滚动效果` 滚动文章动效题，以及 `04-creation-dialog-race` 双模式创建表单异步竞态题。Case 01/02 共用 code/agent 分工；Case 04 使用 code 评分。三题共用 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。包含 `01-chatbot` 移动端适配题、`02-GPT6 介绍页滚动效果` 滚动文章动效题、`04-creation-dialog-race` 双模式创建表单异步竞态题，以及 `05-stream-editor-continuity` 流式编辑状态题。Case 01/02 共用 code/agent 分工；Case 04/05 使用 code 评分。评分题共用 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -17,7 +17,8 @@ solo-bench/
 │   │   └── source/             # 75 文件桌面设计衍生基线
 │   ├── 02-GPT6 介绍页滚动效果/    # 中文文章动效题与最小 starter
 │   ├── 03-cyberpunk-tactics/    # 战棋题目与空白 starter，暂无评分器
-│   └── 04-creation-dialog-race/ # 双模式表单竞态与本地 mock 服务
+│   ├── 04-creation-dialog-race/ # 双模式表单竞态与本地 mock 服务
+│   └── 05-stream-editor-continuity/ # 流式快照下的编辑连续性
 ├── reference/02-GPT6 介绍页滚动效果/ # 独立参考演示
 └── grader/
     ├── 00-intro/               # 评分器开发规范、模板
@@ -25,7 +26,8 @@ solo-bench/
     ├── shared/                # 统一协议、结果 schema、校验、聚合、测试
     ├── 01-chatbot/
     ├── 02-GPT6 介绍页滚动效果/    # Case 01/02 各有 code 与 agent 适配器
-    └── 04-creation-dialog-race/ # code 行为评分器
+    ├── 04-creation-dialog-race/ # code 行为评分器
+    └── 05-stream-editor-continuity/ # code 行为评分器与校准控制
 ```
 
 ## 1. 准备被测代码
@@ -141,3 +143,17 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+
+## Case 05：流式任务笔记中的编辑状态保留
+
+任务见 [TASK.md](case/05-stream-editor-continuity/TASK.md)。无后端和凭据；独立合成快照模拟 UI 更新。评分检查同一卡片的草稿、焦点和选区，卡片重排之后的实例隔离，以及移除、重新加入与换消息时的草稿生命周期。不评分视觉风格。
+
+```bash
+python3 tools/verify-source.py --case 05-stream-editor-continuity
+python3 tools/create-candidate.py --case 05-stream-editor-continuity /tmp/stream-editor-candidate
+node grader/run.mjs --case 05-stream-editor-continuity --mode code \
+  --candidate /tmp/stream-editor-candidate --output /tmp/stream-editor-result
+```
+
+先安装 grader 依赖和 Chromium（也可传 `--chromium /path/to/chromium`）。评分器与校准命令见 [Case 05 grader](grader/05-stream-editor-continuity/code/README.md)。只向被测 agent 提供任务、启动说明和候选源码，不提供评分器或校准控制。
