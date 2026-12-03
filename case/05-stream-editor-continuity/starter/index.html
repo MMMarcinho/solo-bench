@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务笔记</title>
+<style>
+  body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 16px system-ui; color: #203046; background: #f6f8fb; }
+  article { background: white; margin: .6rem 0; padding: .8rem; border: 1px solid #ccd5df; border-radius: .5rem; }
+  textarea { display: block; box-sizing: border-box; width: 100%; min-height: 4rem; margin-top: .4rem; font: inherit; }
+  button { padding: .4rem .6rem; margin: .4rem .3rem .4rem 0; }
+</style>
+<main>
+  <h1>任务笔记</h1>
+  <p id="summary" aria-live="polite"></p>
+  <section id="cards" aria-label="笔记卡片"></section>
+  <fieldset><legend>离线演示</legend>
+    <button id="more">追加内容</button><button id="reorder">卡片重排</button><button id="replace">换消息</button>
+  </fieldset>
+</main>
+<script src="app.js"></script>
+</html>
