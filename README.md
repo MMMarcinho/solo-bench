@@ -4,6 +4,8 @@
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
+后续建设见 [Roadmap](ROADMAP.md)：按阶段把实际工程问题独立重建为脱敏题包，区分候选素材、可复现缺陷与已验证题目。早期 A–G 选题记录保留在 [TODO.md](TODO.md)。
+
 ```text
 solo-bench/
 ├── assets/                       # 两张生成头像原图
