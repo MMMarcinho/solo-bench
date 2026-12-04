@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><title>展签整理</title>
+<style>
+body{margin:16px;font:14px system-ui;color:#263341}button{font:inherit}
+#board{position:relative;width:360px;height:620px;background:#f5f7f9;outline:1px solid #a4afbc}
+#arrange-zone{position:absolute;inset:0 0 auto;height:380px;background:#e6f0f5;pointer-events:none}
+article{box-sizing:border-box;position:absolute;width:100px;height:65px;padding:5px;background:white;border:1px solid #a4afbc;border-radius:4px}
+article p{margin:0 0 3px}button[aria-pressed=true]{background:#254c63;color:white}
+</style>
+<h1>展签整理</h1><p>方向键移动展签，蓝色区域用于整理。</p>
+<p><button id="arrange">整理</button></p>
+<section id="board" aria-label="展板"><div id="arrange-zone" aria-label="整理区"></div></section>
+<script src="app.js"></script>
+</html>

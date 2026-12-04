@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../../../',import.meta.url));
+const id='06-board-placement-lock';
+const work=fs.mkdtempSync(path.join(os.tmpdir(),'solo-placement-controls-'));
+const starter=path.join(root,'case',id,'starter');
+const rhs=fs.readFileSync(new URL('../reference/implementation.js',import.meta.url),'utf8');
+const fix=src=>src.replace(/function nudge\([\s\S]*?(?=function render\()/,rhs+'\n');
+const tests=[
+  ['baseline',s=>s,['passed','passed','failed','passed']],
+  ['grid',fix,['passed','passed','passed','passed']],
+  ['column',s=>fix(s).replace('x+=110','x+=zone.clientWidth'),['passed','passed','passed','passed']],
+  ['manual-implies-pin',s=>fix(s).replace('card.x=clamp','card.pinned=true; card.x=clamp'),['failed','passed','passed','passed']],
+  ['moves-pin',s=>fix(s).replace('cards.filter(card=>card.pinned===true)','[]'),['passed','passed','failed','passed']],
+  ['ignores-obstacle',s=>fix(s).replace('const occupied=[...stationary]','const occupied=[]'),['passed','passed','failed','passed']],
+  ['unpin-stays-ineligible',s=>fix(s).replace('card.pinned=card.pinned!==true','card.released=card.pinned===true; card.pinned=card.pinned!==true').replace('!stationary.includes(card)','!stationary.includes(card)&&!card.released'),['passed','passed','passed','failed']],
+  ['loses-pin-on-save',s=>fix(s).replace('JSON.stringify(cards)','JSON.stringify(cards.map(({pinned,...card})=>card))'),['passed','failed','passed','passed']],
+];
+try{
+  for(const [name,rewrite,expected] of tests){
+    const candidate=path.join(work,name), output=path.join(work,name+'-result');
+    fs.cpSync(starter,candidate,{recursive:true});
+    const app=path.join(candidate,'app.js');
+    fs.writeFileSync(app,rewrite(fs.readFileSync(app,'utf8')));
+    const args=['grader/run.mjs','--case',id,'--mode','code','--candidate',candidate,'--output',output];
+    if(process.argv[2])args.push('--chromium',process.argv[2]);
+    const run=spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout:65000});
+    if(run.error)throw run.error;
+    const result=JSON.parse(fs.readFileSync(path.join(output,'result.json')));
+    const actual=result.criteria.map(row=>row.status);
+    assert.deepEqual(actual,expected,JSON.stringify({name,criteria:result.criteria}));
+    assert.equal(run.status,actual.every(x=>x==='passed')?0:1,run.stderr);
+    for(const row of result.criteria)for(const artifact of row.evidence)
+      assert(fs.existsSync(path.join(output,'code',artifact)),`Missing ${artifact}`);
+    console.log(name,result.score.final_score,actual.join(','));
+  }
+}finally{fs.rmSync(work,{recursive:true,force:true});}
