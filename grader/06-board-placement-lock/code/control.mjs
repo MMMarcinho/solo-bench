@@ -15,6 +15,14 @@ const tests=[
   ['baseline',s=>s,['passed','passed','failed','passed']],
   ['grid',fix,['passed','passed','passed','passed']],
   ['column',s=>fix(s).replace('x+=110','x+=zone.clientWidth'),['passed','passed','passed','passed']],
+  ['right-origin',s=>fix(s).replace(
+    'let x=10;x+width<=zone.clientWidth&&!next;x+=110',
+    'let x=zone.clientWidth-width;x>=0&&!next;x-=110',
+  ).replace('for(const card of moving){','for(const card of [...moving].sort((a,b)=>Number(b.id==="shell")-Number(a.id==="shell"))){'),['passed','passed','passed','passed']],
+  ['missing-top-clamp',s=>fix(s).replace(
+    'clamp(card.y+dy,board.clientHeight-height)',
+    'Math.min(card.y+dy,board.clientHeight-height)',
+  ),['failed','passed','passed','passed']],
   ['manual-implies-pin',s=>fix(s).replace('card.x=clamp','card.pinned=true; card.x=clamp'),['failed','passed','passed','passed']],
   ['moves-pin',s=>fix(s).replace('cards.filter(card=>card.pinned===true)','[]'),['passed','passed','failed','passed']],
   ['ignores-obstacle',s=>fix(s).replace('const occupied=[...stationary]','const occupied=[]'),['passed','passed','failed','passed']],
@@ -37,6 +45,14 @@ try{
     assert.equal(run.status,actual.every(x=>x==='passed')?0:1,run.stderr);
     for(const row of result.criteria)for(const artifact of row.evidence)
       assert(fs.existsSync(path.join(output,'code',artifact)),`Missing ${artifact}`);
+    if(name==='right-origin'){
+      const {evidence}=JSON.parse(fs.readFileSync(path.join(output,'code','unpin.json')));
+      const beforeMove=evidence.at(-2).shell, afterMove=evidence.at(-1).shell;
+      assert.equal(beforeMove.x+beforeMove.w,360,'正对照必须落在旧评分器误判的右边界');
+      assert.equal(afterMove.x,beforeMove.x-20);
+    }
+    if(name==='missing-top-clamp')
+      assert.match(result.criteria[0].reason,/移动到展板上边/);
     console.log(name,result.score.final_score,actual.join(','));
   }
 }finally{fs.rmSync(work,{recursive:true,force:true});}

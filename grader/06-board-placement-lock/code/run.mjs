@@ -33,7 +33,16 @@ const scenarios={
     assert.deepEqual((await read()).shell,s.shell);
     await move('shell','ArrowRight',8);
     s=await read();
-    assert.equal(s.shell.x+s.shell.w,360,'不能越过展板右边');
+    assert.deepEqual(pos(s.shell),[360-s.shell.w,before.shell.y],'移动到展板右边时应贴边且不改变纵坐标');
+    await move('shell','ArrowDown',2);
+    s=await read();
+    assert.deepEqual(pos(s.shell),[360-s.shell.w,620-s.shell.h],'移动到展板下边时应贴边且不改变横坐标');
+    await move('amber','ArrowLeft',2);
+    s=await read();
+    assert.deepEqual(pos(s.amber),[0,before.amber.y],'移动到展板左边时应贴边且不改变纵坐标');
+    await move('amber','ArrowUp',2);
+    s=await read();
+    assert.deepEqual(pos(s.amber),[0,0],'移动到展板上边时应贴边且不改变横坐标');
   },
   async explicit_pin({read,toggle,move,reload}){
     const before=(await read()).amber;
@@ -74,8 +83,11 @@ const scenarios={
     assert.equal(s.shell.pressed,'false');
     await reload();
     assert.deepEqual((await read()).shell,s.shell);
-    await move('shell','ArrowRight');
-    assert.equal((await read()).shell.x,s.shell.x+20,'取消固定后应能继续移动');
+    // Choose a full step into the board; clamping at an edge would not prove movement.
+    const dx=s.shell.x>=20?-20:20;
+    await move('shell',dx<0?'ArrowLeft':'ArrowRight');
+    const moved=(await read()).shell;
+    assert.deepEqual(pos(moved),[s.shell.x+dx,s.shell.y],'取消固定后应能继续移动');
   },
 };
 async function run(browser,spec){
