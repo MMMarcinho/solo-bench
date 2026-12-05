@@ -23,6 +23,8 @@ const fixtures=[
  ['late-captures-setting',good.replace('notes.push(await response.json());','notes.push({...await response.json(),atSubmit:formatAtSubmit});').replace('function notePreview(_note){return preview;}','function notePreview(note){return note.atSubmit??preview;}'),only('delayed'),75],
  ['late-always-plain-first',good.replace('notes.push(await response.json());\n  showNotes();','const note=await response.json();notes.push({...note,fresh:true});showNotes();notes.at(-1).fresh=false;').replace('function notePreview(_note){return preview;}','function notePreview(note){return !note.fresh&&preview;}'),['passed','passed','passed','failed'],75],
  ['executes-reply-markup',good.replace('body.textContent=note','body.innerHTML=note'),only('delayed'),75],
+ ['only-newest-reply-updates',good.replace('function notePreview(_note){return preview;}',
+   'const displayed=new Map();function notePreview(note){if(note.id!=="sample"&&note!==notes.at(-1)&&displayed.has(note.id))return displayed.get(note.id);displayed.set(note.id,preview);return preview;}'),only('delayed'),75],
  ['missing-browser',good,['blocked','blocked','blocked','blocked'],null],
 ];
 try{
@@ -42,6 +44,7 @@ try{
   assert.equal(run.status,score===null?2:score===100?0:1,run.stderr);
   for(const row of r.criteria)for(const artifact of row.evidence)
    assert(fs.existsSync(path.join(out,'code',artifact)),`Missing ${name}: ${artifact}`);
+  if(name==='only-newest-reply-updates')assert.match(r.criteria.find(x=>x.id==='delayed').reason,/错误的显示形式：late\b/);
   console.log(name,score,actual.join(','));
  }
 }finally{fs.rmSync(work,{recursive:true,force:true});}

@@ -56,6 +56,12 @@ const scenarios={
   await toggle('composer');
   const lateOn=response('late-on');
   await deliver(second,lateOn);await view(lateOn,'structured');
+  const visibleNotes=[late,lateOn];
+  for(const reply of visibleNotes)await view(reply,'structured');
+  await toggle('settings');
+  for(const reply of visibleNotes)await view(reply,'plain');
+  await toggle('composer');
+  for(const reply of visibleNotes)await view(reply,'structured');
   assert.equal(records.length,2,'晚到笔记无需重新请求');
  }
 };
