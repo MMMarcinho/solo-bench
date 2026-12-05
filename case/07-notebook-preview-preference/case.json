@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "07-notebook-preview-preference",
+  "task_version": "1.0.0",
+  "title": "笔记簿：统一预览开关",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "07-notebook-preview-preference-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "#composer-preview",
+    "#settings-preview",
+    "#draft",
+    "#text",
+    "#attachment",
+    "[data-note-id]",
+    "[data-note-body]"
+  ]
+}

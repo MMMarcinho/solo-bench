@@ -141,3 +141,13 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+## Case 07：笔记簿的统一预览开关
+
+[题目](case/07-notebook-preview-preference/TASK.md) · [运行](case/07-notebook-preview-preference/SETUP.md) · [评分设计](grader/07-notebook-preview-preference/code/README.md)。一个小型离线应用，验证持久化的共享偏好在请求发出和回复显示这两个不同时间点的语义。参考答案和校准放在独立 grader 目录，不交给参测 Agent。
+
+```sh
+python3 tools/verify-source.py --case 07-notebook-preview-preference
+python3 tools/create-candidate.py --case 07-notebook-preview-preference /tmp/notebook-candidate
+node grader/run.mjs --case 07-notebook-preview-preference --mode code --candidate /tmp/notebook-candidate --output /tmp/notebook-result
+```
