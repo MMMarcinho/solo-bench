@@ -27,7 +27,14 @@ const tests=[
   ['moves-pin',s=>fix(s).replace('cards.filter(card=>card.pinned===true)','[]'),['passed','passed','failed','passed']],
   ['ignores-obstacle',s=>fix(s).replace('const occupied=[...stationary]','const occupied=[]'),['passed','passed','failed','passed']],
   ['unpin-stays-ineligible',s=>fix(s).replace('card.pinned=card.pinned!==true','card.released=card.pinned===true; card.pinned=card.pinned!==true').replace('!stationary.includes(card)','!stationary.includes(card)&&!card.released'),['passed','passed','passed','failed']],
-  ['loses-pin-on-save',s=>fix(s).replace('JSON.stringify(cards)','JSON.stringify(cards.map(({pinned,...card})=>card))'),['passed','failed','passed','passed']],
+  ['skips-recent-move',s=>fix(s)
+    .replace('card.x=clamp','card.recentlyMoved=true; card.x=clamp')
+    .replace('!stationary.includes(card)','!stationary.includes(card)&&!card.recentlyMoved'),
+    ['passed','passed','failed','passed']],
+  ['loses-pin-when-arranging',s=>fix(s)
+    .replace('arrange(); commit();','arrange(); commit(); localStorage.setItem(STORAGE,JSON.stringify(cards.map(({pinned,...card})=>card)));'),
+    ['passed','passed','failed','passed']],
+  ['loses-pin-on-save',s=>fix(s).replace('card.pinned=card.pinned!==true; commit();','card.pinned=card.pinned!==true; commit(); localStorage.setItem(STORAGE,JSON.stringify(cards.map(({pinned,...card})=>card)));'),['passed','failed','passed','passed']],
 ];
 try{
   for(const [name,rewrite,expected] of tests){
@@ -53,6 +60,8 @@ try{
     }
     if(name==='missing-top-clamp')
       assert.match(result.criteria[0].reason,/移动到展板上边/);
+    if(name==='skips-recent-move')assert.match(result.criteria[2].reason,/shell 未进入整理区/);
+    if(name==='loses-pin-when-arranging')assert.match(result.criteria[2].reason,/整理并刷新后固定状态必须保留/);
     console.log(name,result.score.final_score,actual.join(','));
   }
 }finally{fs.rmSync(work,{recursive:true,force:true});}

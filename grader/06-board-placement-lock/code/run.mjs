@@ -55,8 +55,11 @@ const scenarios={
     await move('amber','ArrowRight');
     assert.deepEqual((await read()).amber,s,'固定时方向键不移动');
   },
-  async arrange({read,toggle,arrange,reload}){
+  async arrange({read,move,toggle,arrange,reload}){
     await toggle('amber');
+    await move('shell','ArrowUp');
+    // Probe arrangement on an unlocked card. Motion separately grades implicit pinning.
+    if((await read()).shell.pressed==='true')await toggle('shell');
     const before=await read();
     assert(!contained(before.fern,before.zone)); assert(!contained(before.shell,before.zone));
     await arrange();
@@ -68,6 +71,7 @@ const scenarios={
     noIntersections([s.amber,...moving]);
     await reload();
     const after=await read();
+    assert.equal(after.amber.pressed,'true','整理并刷新后固定状态必须保留');
     for(const id of ['amber','fern','shell','clay'])
       assert.deepEqual(pos(after[id]),pos(s[id]),'刷新后整理坐标必须保留');
   },
