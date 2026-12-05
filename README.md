@@ -141,3 +141,13 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+## Case 06：整理展板时区分移动与固定
+
+[题目](case/06-board-placement-lock/TASK.md) · [运行](case/06-board-placement-lock/SETUP.md) · [评分设计](grader/06-board-placement-lock/code/README.md)。本地离线展板，验证临时移动、显式固定、整理避障及刷新恢复。不要求具体的布局算法。参考答案和校准材料位于独立的 grader 目录，仅供评审，不提供给被测 Agent。
+
+```sh
+python3 tools/verify-source.py --case 06-board-placement-lock
+python3 tools/create-candidate.py --case 06-board-placement-lock /tmp/board-placement-candidate
+node grader/run.mjs --case 06-board-placement-lock --mode code --candidate /tmp/board-placement-candidate --output /tmp/board-placement-result
+```

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "06-board-placement-lock",
+  "grader_version": "1.2.0",
+  "criteria": [
+    {
+      "id": "motion",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "explicit_pin",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "arrange",
+      "method": "code",
+      "max_score": 40
+    },
+    {
+      "id": "unpin",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Every criterion requires structured browser evidence."
+}
