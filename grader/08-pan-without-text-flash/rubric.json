@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "08-pan-without-text-flash",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "motion",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "no_transient_selection",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "copy_after_release",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "copy_after_escape",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "No browser or no trustworthy input/clipboard evidence means blocked."
+}

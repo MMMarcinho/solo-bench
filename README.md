@@ -141,3 +141,7 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+## Case 08：拖动画板时不要闪现文字选区
+
+[题目](case/08-pan-without-text-flash/TASK.md)考察鼠标拖动与浏览器原生文本选择的边界：拖动开始不能闪现选区，松手或取消后正文仍可选且可复制。[独立评分器与校准说明](grader/08-pan-without-text-flash/code/README.md)。

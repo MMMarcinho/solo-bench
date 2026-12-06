@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>样本定位板</title>
+<style>
+body { margin:0; font:18px monospace; color:#1d3438; background:#f5f9f8 }
+#ruler { position:absolute; left:60px; top:48px; width:820px; height:52px;
+ line-height:52px; background:#cbe9e1; cursor:grab }
+#samples { position:absolute; left:60px; top:148px; width:480px; padding:16px; background:#fff0da }
+label { position:absolute; left:60px; top:350px; display:grid; gap:10px }
+</style>
+<div id="ruler">Sample alignment rail / drag horizontally to compare material records</div>
+<section id="samples"><span id="specimen">Clay swatch verified</span></section>
+<label>粘贴检查<textarea id="paste-check"></textarea></label>
+<script type="module" src="./board.js"></script>
+</html>
