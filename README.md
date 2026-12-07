@@ -141,3 +141,14 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+## Case 09：双指缩放后，抬起一指继续平移
+
+[题目](case/09-touch-handoff/TASK.md)考察触点切换时视图与手势参照的分离：缩放后抬任一指不回跳，剩余手指立即接管平移。用 Chromium 触点和几何证据独立评分，见[评分契约和校准](grader/09-touch-handoff/code/README.md)。
+
+```bash
+python3 tools/verify-source.py --case 09-touch-handoff
+python3 tools/create-candidate.py --case 09-touch-handoff /tmp/touch-candidate
+node grader/run.mjs --case 09-touch-handoff --mode code \
+  --candidate /tmp/touch-candidate --output /tmp/touch-result
+```
