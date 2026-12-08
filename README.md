@@ -141,3 +141,15 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+
+## Case 10：流式简报的预览回退
+
+[题目](case/10-preview-fallback/TASK.md)考察临时写入和最终回退：即使完成事件不改文字，也要按结果显示原文、清空或恢复预览。[独立评分和校准](grader/10-preview-fallback/code/README.md)。
+
+```bash
+python3 tools/verify-source.py --case 10-preview-fallback
+python3 tools/create-candidate.py --case 10-preview-fallback /tmp/briefing-candidate
+node grader/run.mjs --case 10-preview-fallback --mode code \
+  --candidate /tmp/briefing-candidate --output /tmp/briefing-result
+```
