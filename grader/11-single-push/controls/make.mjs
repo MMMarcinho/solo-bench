@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const [kind,dir]=process.argv.slice(2);
+let ref=fs.readFileSync(new URL('../../../reference/11-single-push/camera.js',import.meta.url),'utf8');
+const p='const p=t*t*(3-2*t);';
+if(kind==='wrong-target')ref=ref.replace('shot[shot.target]','shot.a');
+else if(kind==='second-push')ref=ref.replace(p,'const p=t+0.21*Math.sin(2*Math.PI*t);');
+else if(kind==='snap')ref=ref.replace(p,'const p=t<.5?0:1;');
+else if(kind==='tail-drift')ref=ref.replace('cx:320','cx:(frame>shot.end?.4*(frame-shot.end):0)+320');
+else if(kind==='sequence-only')ref='let lastShot,lastFrame;\n'+ref.replace('  const t=', '  if(lastShot===JSON.stringify(shot)&&frame<lastFrame)return {cx:320,cy:180,zoom:1};\n  lastShot=JSON.stringify(shot);lastFrame=frame;\n  const t=');
+else throw Error('invalid variant');
+fs.writeFileSync(path.join(dir,'camera.js'),ref);

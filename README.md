@@ -141,3 +141,14 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+
+## Case 11：一镜推近，落到真正的入口
+
+[公开任务](case/11-single-push/TASK.md)检验可重放的镜头轨迹；不是只对最后一帧截图。[独立评分和隐藏路径运行方式](grader/11-single-push/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 11-single-push /tmp/push-candidate
+node grader/run.mjs --case 11-single-push --mode code \
+  --candidate /tmp/push-candidate --output /tmp/push-result
+```
