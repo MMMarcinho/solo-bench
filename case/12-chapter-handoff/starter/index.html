@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>展讯剪辑台</title>
+<style>body{background:#101b25;color:#fff;font:16px system-ui;margin:24px}canvas{display:block}input{width:420px}</style>
+<h1>展讯剪辑台</h1><canvas id="stage" width="420" height="236"></canvas><input aria-label="选择帧" type="range" min="0" max="70" value="0">
+<script type="module">
+import {compose} from './compose.js';
+import {paintBase} from './stage.js';
+const ctx=document.querySelector('canvas').getContext('2d',{willReadFrequently:true});
+window.draw=(story,f)=>compose(ctx,story,f);
+window.drawClean=(scene,stage)=>paintBase(ctx,scene,stage);
+const scene=(color,title)=>({color,title,boxes:[[20,90,162,91],[210,98,168,96]]});
+window.sample={initial:scene('#273951','Map Room'),cuts:[{start:5,end:18,a:23,b:31,scene:scene('#294b40','Garden Wing')},{start:37,end:53,a:59,b:65,scene:scene('#453b60','Clay Archive')}]};
+document.querySelector('input').oninput=e=>window.draw(window.sample,+e.target.value);
+window.draw(window.sample,0);
+</script></html>

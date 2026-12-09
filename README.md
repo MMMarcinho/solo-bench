@@ -141,3 +141,25 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+
+
+## Case 12：转场接力，先收粒子再显内容
+
+[题目](case/12-chapter-handoff/TASK.md)以双切换的实际 Canvas 像素评测转场退场、分阶段显现和乱序取帧。[评分与隔离路径](grader/12-chapter-handoff/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 12-chapter-handoff /tmp/chapter-candidate
+node grader/run.mjs --case 12-chapter-handoff --mode code \
+  --candidate /tmp/chapter-candidate --output /tmp/chapter-result
+```
+
+## Case 13：单目标构建不踩掉旁路产物
+
+[题目](case/13-build-ownership/TASK.md)要求重建一个交付物时只清理它拥有的目录，其他文件保持原样且仍可导入。以真实 Node CLI、文件字节和消费端导入验证，[评分说明](grader/13-build-ownership/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-candidate
+node grader/run.mjs --case 13-build-ownership --mode code \
+  --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
+```
