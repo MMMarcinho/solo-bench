@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>采样笔记簿</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:42rem;margin:1.5rem auto;padding:0 1rem;background:#f5f2eb;color:#242621}
+section,form,article{margin:1rem 0;padding:1rem;border:1px solid #c9c9b9;border-radius:.5rem;background:#fff}
+label,textarea,select{display:block;margin:.5rem 0}button,textarea,select{font:inherit}textarea{box-sizing:border-box;width:100%}
+[aria-checked=true]{background:#285d4d;color:white}
+[data-view=structured]{border-left:3px solid #285d4d;padding-left:.5rem;font-weight:600}
+</style>
+<main>
+<h1>采样笔记簿</h1>
+<section aria-label="偏好设置"><button id="settings-preview" role="switch" aria-checked="false" type="button">设置中的结构预览</button></section>
+<form id="draft">
+  <button id="composer-preview" role="switch" aria-checked="false" type="button">撰写区结构预览</button>
+  <label for="text">文字</label><textarea id="text" required></textarea>
+  <label for="attachment">附件</label><select id="attachment"><option value="trace-card">采样卡</option><option value="field-map">区域图</option></select>
+  <button type="submit">提交草稿</button>
+  <p role="status" id="receipt"></p>
+</form>
+<section id="notes" aria-label="笔记"></section>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

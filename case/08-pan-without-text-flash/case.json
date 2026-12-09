@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "case_id": "08-pan-without-text-flash",
+  "task_version": "1.0.0",
+  "title": "拖动画板时不要闪现文字选区",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-pan-baseline-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "#ruler",
+    "#samples",
+    "#specimen",
+    "#paste-check"
+  ],
+  "viewports": {
+    "desktop": [
+      [
+        1024,
+        520
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>巡检简报</title>
+<style>
+body{font:16px system-ui;margin:40px;background:#f4f6f8;color:#17263a}
+main{display:grid;grid-template-columns:2fr 1fr;gap:18px;max-width:800px}
+section{min-height:100px;background:white;border-radius:12px;padding:20px}
+h2{font-size:15px} [data-kind]{padding:10px;background:#ebf1fa;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>巡检简报</h1>
+<main><section><h2>实时简报</h2><div id="briefing"></div></section>
+<section id="neighbor"><h2>值班提示</h2><p>请保留现场记录。</p></section></main>
+<script type="module">
+import {renderUpdate} from './preview.js';
+const panel=document.querySelector('#briefing');
+window.applyBriefing=event=>renderUpdate(panel,event);
+</script>
+</html>

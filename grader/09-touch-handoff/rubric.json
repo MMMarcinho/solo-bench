@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "09-touch-handoff",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "zoom_midpoint",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "contact_boundaries",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "remaining_finger",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "clean_restart",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "If Chromium or native simulated touch input is unavailable, return blocked/null."
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0","case_id":"05-stream-editor-continuity","grader_version":"1.0.0",
+  "criteria":[
+    {"id":"project_snapshot","method":"code","max_score":20},
+    {"id":"typing_continuity","method":"code","max_score":40},
+    {"id":"reorder_and_isolate","method":"code","max_score":25},
+    {"id":"editor_lifecycle","method":"code","max_score":15}
+  ],
+  "gates":[],
+  "pending_policy":"All four deterministic code criteria require structured observations."
+}

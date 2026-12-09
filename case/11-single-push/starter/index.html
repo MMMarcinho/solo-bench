@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>展馆导览 · 镜头台</title>
+<style>
+body{margin:16px;font:16px system-ui;background:#111e2d;color:white}
+#stage{display:block;width:640px;height:360px;background:#233344}
+input{width:640px}
+</style>
+<h1>展馆导览 · 镜头台</h1>
+<svg id="stage" viewBox="0 0 640 360" aria-label="展项画面">
+ <g id="map">
+  <rect width="640" height="360" fill="#233344"/>
+  <path d="M0 180h640M320 0v360" stroke="#526779" stroke-width="2"/>
+  <rect x="50" y="50" width="540" height="260" rx="36" fill="none" stroke="#63809a" stroke-width="3"/>
+  <g id="exhibit-a"><circle id="mark-a" r="12" fill="#52f590"/><text y="27" text-anchor="middle" fill="white">A 门</text></g>
+  <g id="exhibit-b"><circle id="mark-b" r="12" fill="#f88749"/><text y="27" text-anchor="middle" fill="white">B 门</text></g>
+ </g>
+</svg><label>帧 <input id="seek" type="range" min="0" max="55" value="0"></label>
+<script type="module">
+import {pose} from './camera.js';
+const q=id=>document.getElementById(id);
+window.draw=(shot,frame)=>{
+  for(const key of ['a','b'])q('exhibit-'+key).setAttribute('transform','translate('+shot[key].x+' '+shot[key].y+')');
+  const {cx,cy,zoom}=pose(shot,frame);
+  q('map').setAttribute('transform','translate(320 180) scale('+zoom+') translate('+(-cx)+' '+(-cy)+')');
+};
+const sample={a:{x:170,y:240},b:{x:470,y:120},target:'b',zoom:1.8,start:6,end:42};
+q('seek').addEventListener('input',e=>window.draw(sample,+e.target.value));window.draw(sample,0);
+</script></html>

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "12-chapter-handoff",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "active_motion",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "clean_handoff",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "staged_reveal",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "seek_order",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium or reliable evidence is blocked/null."
+}

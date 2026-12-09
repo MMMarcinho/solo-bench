@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "10-preview-fallback",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 40000
+  }
+}

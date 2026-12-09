@@ -1,0 +1,6 @@
+{
+  "build.mjs": "b91d156f562b8356fafc5cb274f88af240b995cc5df542501817fa1f332974a1",
+  "fixtures/demo.json": "30ea0d74d452c08f0937a4b7d3eac216984f67e3663eb6c2e5166fcdf5af6b4f",
+  "fixtures/lib.json": "12bb38ed98b0bc5ac522f67a681a491a5a0a22483c2c06b793aed81c42fc86db",
+  "fixtures/schema.json": "5a64a9a9eb6006442db9bf958f5d9296755a621749c4305649502a0f0ce3424b"
+}

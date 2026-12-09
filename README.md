@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。包含 `01-chatbot` 移动端适配题、`02-GPT6 介绍页滚动效果` 滚动文章动效题，以及 `04-creation-dialog-race` 双模式创建表单异步竞态题。Case 01/02 共用 code/agent 分工；Case 04 使用 code 评分。三题共用 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -17,7 +17,8 @@ solo-bench/
 │   │   └── source/             # 75 文件桌面设计衍生基线
 │   ├── 02-GPT6 介绍页滚动效果/    # 中文文章动效题与最小 starter
 │   ├── 03-cyberpunk-tactics/    # 战棋题目与空白 starter，暂无评分器
-│   └── 04-creation-dialog-race/ # 双模式表单竞态与本地 mock 服务
+│   ├── 04-creation-dialog-race/ # 双模式表单竞态与本地 mock 服务
+│   └── 05-stream-editor-continuity/ # 流式快照下的编辑连续性
 ├── reference/02-GPT6 介绍页滚动效果/ # 独立参考演示
 └── grader/
     ├── 00-intro/               # 评分器开发规范、模板
@@ -25,7 +26,8 @@ solo-bench/
     ├── shared/                # 统一协议、结果 schema、校验、聚合、测试
     ├── 01-chatbot/
     ├── 02-GPT6 介绍页滚动效果/    # Case 01/02 各有 code 与 agent 适配器
-    └── 04-creation-dialog-race/ # code 行为评分器
+    ├── 04-creation-dialog-race/ # code 行为评分器
+    └── 05-stream-editor-continuity/ # code 行为评分器与校准控制
 ```
 
 ## 1. 准备被测代码
@@ -141,3 +143,97 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 ```
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
+
+
+## Case 05：流式任务笔记中的编辑状态保留
+
+任务见 [TASK.md](case/05-stream-editor-continuity/TASK.md)。无后端和凭据；独立合成快照模拟 UI 更新。评分检查同一卡片的草稿、焦点和选区，卡片重排之后的实例隔离，以及移除、重新加入与换消息时的草稿生命周期。不评分视觉风格。
+
+```bash
+python3 tools/verify-source.py --case 05-stream-editor-continuity
+python3 tools/create-candidate.py --case 05-stream-editor-continuity /tmp/stream-editor-candidate
+node grader/run.mjs --case 05-stream-editor-continuity --mode code \
+  --candidate /tmp/stream-editor-candidate --output /tmp/stream-editor-result
+```
+
+先安装 grader 依赖和 Chromium（也可传 `--chromium /path/to/chromium`）。评分器与校准命令见 [Case 05 grader](grader/05-stream-editor-continuity/code/README.md)。只向被测 agent 提供任务、启动说明和候选源码，不提供评分器或校准控制。
+
+## Case 06：整理展板时区分移动与固定
+
+[题目](case/06-board-placement-lock/TASK.md) · [运行](case/06-board-placement-lock/SETUP.md) · [评分设计](grader/06-board-placement-lock/code/README.md)。本地离线展板，验证临时移动、显式固定、整理避障及刷新恢复。不要求具体的布局算法。参考答案和校准材料位于独立的 grader 目录，仅供评审，不提供给被测 Agent。
+
+```sh
+python3 tools/verify-source.py --case 06-board-placement-lock
+python3 tools/create-candidate.py --case 06-board-placement-lock /tmp/board-placement-candidate
+node grader/run.mjs --case 06-board-placement-lock --mode code --candidate /tmp/board-placement-candidate --output /tmp/board-placement-result
+```
+
+## Case 07：笔记簿的统一预览开关
+
+[题目](case/07-notebook-preview-preference/TASK.md) · [运行](case/07-notebook-preview-preference/SETUP.md) · [评分设计](grader/07-notebook-preview-preference/code/README.md)。一个小型离线应用，验证持久化的共享偏好在请求发出和回复显示这两个不同时间点的语义。参考答案和校准放在独立 grader 目录，不交给参测 Agent。
+
+```sh
+python3 tools/verify-source.py --case 07-notebook-preview-preference
+python3 tools/create-candidate.py --case 07-notebook-preview-preference /tmp/notebook-candidate
+node grader/run.mjs --case 07-notebook-preview-preference --mode code --candidate /tmp/notebook-candidate --output /tmp/notebook-result
+```
+
+## Case 08：拖动画板时不要闪现文字选区
+
+[题目](case/08-pan-without-text-flash/TASK.md)考察鼠标拖动与浏览器原生文本选择的边界：拖动开始不能闪现选区，松手或取消后正文仍可选且可复制。[独立评分器与校准说明](grader/08-pan-without-text-flash/code/README.md)。
+
+## Case 09：双指缩放后，抬起一指继续平移
+
+[题目](case/09-touch-handoff/TASK.md)考察触点切换时视图与手势参照的分离：缩放后抬任一指不回跳，剩余手指立即接管平移。用 Chromium 触点和几何证据独立评分，见[评分契约和校准](grader/09-touch-handoff/code/README.md)。
+
+```bash
+python3 tools/verify-source.py --case 09-touch-handoff
+python3 tools/create-candidate.py --case 09-touch-handoff /tmp/touch-candidate
+node grader/run.mjs --case 09-touch-handoff --mode code \
+  --candidate /tmp/touch-candidate --output /tmp/touch-result
+```
+
+
+## Case 10：流式简报的预览回退
+
+[题目](case/10-preview-fallback/TASK.md)考察临时写入和最终回退：即使完成事件不改文字，也要按结果显示原文、清空或恢复预览。[独立评分和校准](grader/10-preview-fallback/code/README.md)。
+
+```bash
+python3 tools/verify-source.py --case 10-preview-fallback
+python3 tools/create-candidate.py --case 10-preview-fallback /tmp/briefing-candidate
+node grader/run.mjs --case 10-preview-fallback --mode code \
+  --candidate /tmp/briefing-candidate --output /tmp/briefing-result
+```
+
+
+## Case 11：一镜推近，落到真正的入口
+
+[公开任务](case/11-single-push/TASK.md)检验可重放的镜头轨迹；不是只对最后一帧截图。[独立评分和隐藏路径运行方式](grader/11-single-push/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 11-single-push /tmp/push-candidate
+node grader/run.mjs --case 11-single-push --mode code \
+  --candidate /tmp/push-candidate --output /tmp/push-result
+```
+
+
+
+## Case 12：转场接力，先收粒子再显内容
+
+[题目](case/12-chapter-handoff/TASK.md)以双切换的实际 Canvas 像素评测转场退场、分阶段显现和乱序取帧。[评分与隔离路径](grader/12-chapter-handoff/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 12-chapter-handoff /tmp/chapter-candidate
+node grader/run.mjs --case 12-chapter-handoff --mode code \
+  --candidate /tmp/chapter-candidate --output /tmp/chapter-result
+```
+
+## Case 13：单目标构建不踩掉旁路产物
+
+[题目](case/13-build-ownership/TASK.md)要求重建一个交付物时只清理它拥有的目录，其他文件保持原样且仍可导入。以真实 Node CLI、文件字节和消费端导入验证，[评分说明](grader/13-build-ownership/code/README.md)。
+
+```bash
+python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-candidate
+node grader/run.mjs --case 13-build-ownership --mode code \
+  --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
+```
