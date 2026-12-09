@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "10-preview-fallback",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "transient_continuity",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "final_fallback",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "blank_final",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "recovery_and_neighbor",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium or reliable evidence is blocked/null."
+}

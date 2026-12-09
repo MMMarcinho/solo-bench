@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const [kind,dir]=process.argv.slice(2);
+let s=fs.readFileSync(new URL('../../../reference/12-chapter-handoff/compose.js',import.meta.url),'utf8');
+if(kind==='one-frame-tail')s=s.replace('frame<c.end','frame<=c.end');
+else if(kind==='hard-cut')s=s.replace('if(!cut)return;','return;');
+else if(kind==='joint-reveal')s=s.replace('frame>=previous.a?2:1','frame>=previous.a?3:1');
+else if(kind==='occlusion')s=s.replace('y=15+','y=77+');
+else if(kind==='stateful')s='let latest=0;\n'+s.replace(' const previous=', ' frame=latest=Math.max(latest,frame);\n const previous=');
+else if(kind==='example-timing-only')s=s.replace(' const previous=', ' if(story.cuts[0].start!==5||story.cuts[1].end!==53){paintBase(ctx,story.initial,0);return;}\n const previous=');
+else throw Error('unknown variant');
+fs.writeFileSync(path.join(dir,'compose.js'),s);

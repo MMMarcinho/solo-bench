@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "11-single-push",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "landing",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "trajectory",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "holds",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "random_access",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing rendered evidence is blocked when infrastructure is unavailable."
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "12-chapter-handoff",
+  "task_version": "1.0.0",
+  "title": "转场接力：先收完粒子，再交给内容",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-chapter-handoff-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "window.draw",
+    "#stage"
+  ],
+  "protected_fixtures": [
+    "index.html",
+    "stage.js"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "10-preview-fallback",
+  "task_version": "1.0.0",
+  "title": "流式简报：预览不可用时恢复原文",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-preview-fallback-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "#briefing",
+    "#neighbor",
+    "window.applyBriefing"
+  ]
+}
