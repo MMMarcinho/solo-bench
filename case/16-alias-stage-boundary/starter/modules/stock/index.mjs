@@ -1,0 +1,1 @@
+export default "stock-index";
