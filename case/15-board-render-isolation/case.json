@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "15-board-render-isolation",
+  "task_version": "1.0.0",
+  "title": "移动画面，不要重算静止的正文",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-exhibit-viewport-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "Board(root,{renderBody}); setViewport(); setRecords()"
+  ]
+}

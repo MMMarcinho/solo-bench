@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。题目入口见下方目录。Case 01/02 共用 code/agent 分工，Case 04 起各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -237,3 +237,11 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 14：导出后，切镜和鼓点仍在指定时间
+
+[题目](case/14-media-cue-timing/TASK.md)验证短片真正导出后，画面切点和音频脉冲仍贴合各自时间网格。以实际解码像素、PCM 与时间戳为证据，[评分说明](grader/14-media-cue-timing/code/README.md)。
+
+## Case 15：移动画面，不要重算静止的正文
+
+[题目](case/15-board-render-isolation/TASK.md)验证高频视口更新不再调用昂贵的历史正文渲染，且增删改仍然正确。通过实际浏览器几何、回调计数、DOM 与控件状态，[评分说明](grader/15-board-render-isolation/code/README.md)。

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "14-media-cue-timing",
+  "task_version": "1.0.0",
+  "title": "导出后，切镜和鼓点仍在指定时间",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-media-cues-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "python3 export.py timeline.json output.mkv"
+  ]
+}

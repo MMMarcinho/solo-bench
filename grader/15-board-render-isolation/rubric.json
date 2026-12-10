@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "15-board-render-isolation",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "camera_geometry",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "camera_isolation",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "retained_snapshot",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "live_update",
+      "method": "code",
+      "max_score": 30
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing runtime or reliable evidence is blocked/null."
+}
