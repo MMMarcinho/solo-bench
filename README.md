@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。题目入口见下方目录。Case 01/02 共用 code/agent 分工，Case 04 起各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -123,6 +123,14 @@ python3 tools/create-candidate.py --case 03-cyberpunk-tactics /tmp/cyberpunk-can
 ```
 
 `starter/` 仅提供空白 HTML，不是游戏实现。本题暂未接入统一评分入口；不要对本题执行 `grader/run.mjs`。
+
+## Case 17：启动回执晚于流事件
+
+[题目](case/17-stream-before-receipt/TASK.md)要求按精确配对键保留并补发早到分片和结束事件；[评分器](grader/17-stream-before-receipt/code/README.md)通过真实子进程逐行确认归属、输出顺序和队列清理。
+
+## Case 18：点过按钮，不代表预约成功
+
+[题目](case/18-booking-confirmation/TASK.md)区分同名时段、过期页面和成功回执；[评分器](grader/18-booking-confirmation/code/README.md)用浏览器实际提交与独立的记录、回执核对结果。
 
 ## Case 04：双模式创建弹窗与异步竞态
 

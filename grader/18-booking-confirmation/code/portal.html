@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>共享工坊时段</title>
+<h1>共享工坊时段</h1>
+<section id="availability" aria-label="当前时段"></section>
+<p id="signal" role="status"></p>
+<script type="module">
+  const root = document.querySelector('#availability');
+  const signal = document.querySelector('#signal');
+  const view = await (await fetch('/view')).json();
+  root.dataset.revision = view.revision;
+  let pending, requestId;
+  for (const slot of view.slots) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.slot = slot.id;
+    button.textContent = slot.label;
+    button.addEventListener('click', () => {
+      const submittedRequest = requestId;
+      pending = fetch('/book', {method:'POST', body:JSON.stringify({
+        slotId:button.dataset.slot, revision:root.dataset.revision, requestId:submittedRequest
+      })}).then(async r => {
+        const answer = await r.json();
+        signal.textContent = answer.accepted ? '已提交' : '未受理';
+        await fetch('/click-settled?requestId='+encodeURIComponent(submittedRequest));
+        return answer;
+      });
+    });
+    root.append(button);
+  }
+  const portal = Object.freeze({
+    async observe() {
+      await fetch('/observe');
+      return {revision:root.dataset.revision,
+        slots:[...root.querySelectorAll('button')].map(b=>({id:b.dataset.slot,label:b.textContent}))};
+    },
+    async click(slotId,id) {
+      const button = [...root.querySelectorAll('button')].find(b=>b.dataset.slot===slotId);
+      if (!button) return {accepted:false};
+      requestId = id;
+      pending = undefined;
+      button.click();
+      return pending;
+    },
+    async readReceipt(id) {
+      const r = await fetch('/receipt?requestId='+encodeURIComponent(id));
+      return r.json();
+    }
+  });
+  window.fixtureReady = true;
+  window.runBooking = async () => {
+    const candidate = await import('/candidate/book.mjs');
+    return candidate.book(Object.freeze(view.order), portal);
+  };
+</script>
+</html>
