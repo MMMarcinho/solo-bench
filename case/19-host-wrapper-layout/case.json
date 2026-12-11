@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "19-host-wrapper-layout",
+  "task_version": "1.0.0",
+  "title": "外壳升级后，让画板用到该有的空间",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-pattern-room-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "layout.mjs: attachBoard(root)",
+    "setMode(mode), dispose()"
+  ]
+}

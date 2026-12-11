@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #273041; background: #f2f4f8; font: 14px system-ui; }
+.shell { position: absolute; display: grid; height: 190px; grid-template-columns: minmax(0,var(--menu-size)) minmax(0,1fr) minmax(0,var(--rail-size)); border: 2px solid #405775; }
+.shell > :is([data-part="menu"],[data-part="menu-slot"]) { grid-column: 1; }
+.shell > :is([data-part="work"],[data-part="work-slot"]) { grid-column: 2; }
+.shell > :is([data-part="rail"],[data-part="rail-slot"]) { grid-column: 3; }
+.shell > * { grid-row: 1; min-width: 0; }
+.shell[data-board] { grid-template-columns: 0 minmax(0,1fr) minmax(0,var(--rail-size)); }
+.shell :is([data-part$="-slot"],.layer) { height: 100%; min-width: 0; }
+[data-part="menu"],[data-part="work"],[data-part="rail"] { position: relative; height: 100%; }
+[data-part="work"] { background: #e1f3ea; }
+[data-part="menu"] { background: #e1e9fa; }
+[data-part="rail"] { background: #f5e8f1; }
+[data-part="menu"][hidden] { display: none; }
+.shell[data-board] [data-part="work"] { overflow: hidden; }
+button { position: absolute; top: 15px; left: 9px; width: 58px; height: 24px; padding: 0; }
+[data-part="spill"] { left: calc(100% - 10px); top: 72px; width: 74px; z-index: 1; }
