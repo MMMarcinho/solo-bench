@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "17-stream-before-receipt",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "early",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "routing",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "terminal",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "unclaimed",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing local Node process/evidence infrastructure is blocked/null."
+}
