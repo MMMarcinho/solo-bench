@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "case_id": "20-voices-to-globe",
-  "grader_version": "1.0.0",
+  "grader_version": "1.0.1",
   "criteria": [
     {
       "id": "wall_and_motion",

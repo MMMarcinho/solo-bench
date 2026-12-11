@@ -180,7 +180,16 @@ try{
    return {pass:[initial,stopped,wrap,next,selected,survives,resumed].every(Boolean),initial,stopped,wrap,next,selected,survives,resumed};
  }));
  await guard('responsive_and_reentrant',()=>scene(story,async page=>{
-   const p=s.phases[2],late=s.phases[4];
+   const p=s.phases[2],late=s.phases[4],wall=s.phases[1];
+   await position(page,wall);
+   await page.locator('#pause').click();
+   const pausedWall=await metric(page,'paused-wall');
+   const reached=await position(page,late);const pausedGlobe=await metric(page,'paused-globe');
+   const returned=await position(page,wall);const pausedBack=await metric(page,'paused-wall-return');
+   const pausedDistance=[distance(pausedWall,pausedGlobe),distance(pausedWall,pausedBack)];
+   const independentClock=reached.pinned&&returned.pinned&&Math.abs(reached.actual-late)<.014&&Math.abs(returned.actual-wall)<.014&&
+     pausedWall.ink>150&&pausedGlobe.ink>120&&pausedWall.spreadX>pausedGlobe.spreadX+.13&&pausedDistance[0]>.35&&pausedDistance[1]<.11;
+   await page.locator('#pause').click();
    await position(page,p);const first=await metric(page);
    await position(page,late);await position(page,p);const back=await metric(page);
    await page.setViewportSize(s.narrow);
@@ -194,7 +203,7 @@ try{
    await page.locator('nav a[href="#data-notes"]').click();const note=await page.evaluate(()=>location.hash==='#data-notes' && document.querySelector('#data-notes').getBoundingClientRect().top<innerHeight);
    const differences=[distance(first,back),distance(moved,revisited)];
    const painted=[first,back,moved,revisited].every(x=>x.ink>100)&&moved.w===s.narrow.width&&geometry.pinned;
-   return {pass:painted&&differences.every(x=>x<.11)&&noOverflow&&findings&&details&&note,painted,differences,noOverflow,findings,details,note};
+   return {pass:independentClock&&painted&&differences.every(x=>x<.11)&&noOverflow&&findings&&details&&note,independentClock,pausedDistance,painted,differences,noOverflow,findings,details,note};
  }));
  await guard('reduced',()=>scene({...story,cycleMs:1800},async page=>{
    await page.clock.install();await page.reload();
@@ -212,7 +221,7 @@ try{
  fs.writeFileSync(path.join(output,trace),JSON.stringify(records,null,2)+'\n');
  report.criteria=rubric.criteria.map(c=>{
    const pass=records[c.id]?.pass;
-   const pngs={wall_and_motion:['report-opening','opening-art','wall','forming-a','forming-b','sphere','report-overview'],data_globe:['globe-positions','globe-backside'],reduced:['reduced']};
+   const pngs={wall_and_motion:['report-opening','opening-art','wall','forming-a','forming-b','sphere','report-overview'],data_globe:['globe-positions','globe-backside'],responsive_and_reentrant:['paused-wall','paused-globe','paused-wall-return'],reduced:['reduced']};
    return {...c,status:pass?'passed':'failed',score:pass?c.max_score:0,evidence:[trace,...(pngs[c.id]??[]).map(x=>x+'.png').filter(x=>fs.existsSync(path.join(output,x)))],
      reason:pass?'实际浏览器绘制和交互符合验收条件':'绘制、交互或入口未满足契约，见独立证据'};
  });

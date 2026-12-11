@@ -6,6 +6,7 @@ const app=read('app.mjs'), painter=read('painter.mjs'), mapAll=(s,b,a)=>{if(!s.i
 const variants={
  'hard-cut':{painter:mapAll(painter,'smooth((p-.34)/.43)','(p>.62?1:0)')},
  'flat-points':{painter:mapAll(painter,'if(front<=0&&t>=.97)return;','if(false)return;').replace('front<=0?1-t:mix(.52','.42>2?1-t:mix(.52').replace('Math.sqrt(front)','Math.sqrt(Math.max(0,front))')},
+ 'pause-freezes-art':{app:mapAll(app,'function invalidate(){if(!raf)','function invalidate(){if(!paused&&!raf)')},
  'no-pause':{app:app.replace('if(!paused&&!mode.matches)','if(!mode.matches)')},
  'reset-on-return':{app:app.replace('hero.style.opacity=', 'if(p>.65){i=0;show()}\n hero.style.opacity=')},
  'no-reduced':{app:app.replace("const mode=matchMedia('(prefers-reduced-motion:reduce)')","const mode=matchMedia('(min-width: 3000px)')")},
