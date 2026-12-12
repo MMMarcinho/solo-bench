@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "22-resumed-task-binding",
+  "task_version": "1.0.0",
+  "title": "续办清单：别把上一项工作做到了最新任务里",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-prep-handoff-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node desk.mjs <directory> bind|resume|done",
+    "ledger.json",
+    "handoff.json"
+  ]
+}

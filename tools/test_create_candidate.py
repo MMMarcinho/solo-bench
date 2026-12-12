@@ -20,9 +20,10 @@ class CreateCandidateTest(unittest.TestCase):
         tools.mkdir(parents=True)
         for script in ('create-candidate.py', 'verify-source.py'):
             shutil.copyfile(Path(__file__).with_name(script), tools / script)
-        self.case = self.repo / 'case' / '04-creation-dialog-race'
+        self.case = self.repo / 'case' / '98-synthetic-tool-test'
         self.starter = self.case / 'starter'
         self.starter.mkdir(parents=True)
+        (self.case / 'case.json').write_text(json.dumps({'case_id': self.case.name}), encoding='utf-8')
         self.page = self.starter / 'index.html'
         self.page.write_text('original', encoding='utf-8')
         (self.case / 'source.sha256.json').write_text(json.dumps({
@@ -49,6 +50,16 @@ class CreateCandidateTest(unittest.TestCase):
         self.assertEqual(result.stdout.strip(), str(self.outside.resolve()))
         self.assertEqual(list(self.outside.iterdir()), [self.outside / 'index.html'])
         self.assertEqual((self.outside / 'index.html').read_bytes(), self.page.read_bytes())
+
+    def test_manifest_required(self):
+        (self.case / 'case.json').unlink()
+        self.assert_refused('invalid choice')
+
+    def test_linked_case_refused(self):
+        detached = self.repo.parent / 'not-a-repo-case'
+        self.case.rename(detached)
+        self.case.symlink_to(detached, target_is_directory=True)
+        self.assert_refused('invalid choice')
 
     def test_changed_file(self):
         self.page.write_text('changed', encoding='utf-8')

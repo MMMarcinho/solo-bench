@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。题目入口见下方目录。Case 01/02 共用 code/agent 分工，Case 04 起各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -144,6 +144,14 @@ node grader/run.mjs --case 04-creation-dialog-race --mode code \
 
 如需使用已安装的系统浏览器，可追加 `--chromium /path/to/chromium`。本题的可重复交互由 code adapter 判定；具体证据与限制以本次 `result.json` 为准。starter 是待修复基线，不是参考答案。
 
+
+## Case 21：归档机重启后，不能再归档一次
+
+[题目](case/21-restart-before-settlement/TASK.md)区分开工前可重试、开工后须等有效回执两种恢复路径。用真实进程强杀、重启和独立动作台账做[评分](grader/21-restart-before-settlement/code/README.md)。
+
+## Case 22：续办清单，别改到最新任务里
+
+[题目](case/22-resumed-task-binding/TASK.md)考察已绑定工作和最近更新项的区分。用独立 CLI 进程、磁盘清单和同名步骤验证[持久归属和原有快捷行为](grader/22-resumed-task-binding/code/README.md)。
 
 ## Case 05：流式任务笔记中的编辑状态保留
 
