@@ -82,7 +82,7 @@ case/
 6. 发给 coding agent 的输入只包含该候选源码、`TASK.md` 和 `SETUP.md`。将 `grader/` 保留在独立的评测环境。
 7. 运行结束后固定候选 revision/指纹，再交给统一评分入口。
 
-`tools/create-candidate.py` 和 `tools/verify-source.py` 默认针对 `01-chatbot`，也支持显式传入 `--case '02-GPT6 介绍页滚动效果'`。新增题目时要继续扩展显式 case ID，或提供该题等价工具；不要假定它们会自动操作新目录。
+`tools/create-candidate.py` 和 `tools/verify-source.py` 默认针对 `01-chatbot`，也支持显式传入 `--case '02-GPT6 介绍页滚动效果'`。工具从具有 case.json 的实际用例目录识别允许的 ID；不会读取目录链接。新增题目仍需提供完整清单和来源指纹，再运行校验和候选创建。
 
 ## 与 grader 的边界
 

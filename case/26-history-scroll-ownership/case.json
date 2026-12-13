@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "26-history-scroll-ownership",
+  "task_version": "1.0.0",
+  "title": "发送时跟随，翻历史时别抢滚动",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-dispatch-history-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "data-history, data-record, data-outbound",
+    "data-draft and data-send",
+    "field:update window event"
+  ]
+}
