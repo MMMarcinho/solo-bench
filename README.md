@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。题目入口见下方目录。Case 01/02 共用 code/agent 分工，Case 04 起各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -181,6 +181,14 @@ node grader/run.mjs --case 07-notebook-preview-preference --mode code --candidat
 ## Case 08：拖动画板时不要闪现文字选区
 
 [题目](case/08-pan-without-text-flash/TASK.md)考察鼠标拖动与浏览器原生文本选择的边界：拖动开始不能闪现选区，松手或取消后正文仍可选且可复制。[独立评分器与校准说明](grader/08-pan-without-text-flash/code/README.md)。
+
+## Case 24：并行分组开始前先定好输入
+
+[题目](case/24-parallel-group-snapshot/TASK.md)要求并行成员只读进组快照，组结束才提交结果。[评分](grader/24-parallel-group-snapshot/code/README.md)用真实子进程就绪屏障区分隔离和串行执行。
+
+## Case 25：公告栏跨午夜时保持原位
+
+[题目](case/25-midnight-bulletin/TASK.md)同时考察本地日历边界、前台午夜刷新和后台恢复。[评分](grader/25-midnight-bulletin/code/README.md)用 Chromium 检查可见标签、节点保留和无新增请求。
 
 ## Case 09：双指缩放后，抬起一指继续平移
 
