@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "27-delivered-palette",
+  "task_version": "1.0.0",
+  "title": "调色样张：只有拿到图，才算用过",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-delivered-palette-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node swatch.mjs preview|use <catalog.json> <id> [width]"
+  ]
+}

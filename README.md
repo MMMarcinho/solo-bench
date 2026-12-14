@@ -237,3 +237,11 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 27：调色样张：只有拿到图，才算用过
+
+[题目](case/27-delivered-palette/TASK.md) · [评分与校准](grader/27-delivered-palette/code/README.md)
+
+## Case 28：调低历史条数后，下一次请求立即生效
+
+[题目](case/28-warm-history-limit/TASK.md) · [评分与校准](grader/28-warm-history-limit/code/README.md)
