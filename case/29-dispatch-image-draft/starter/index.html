@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field dispatch</title>
+<style>
+body{font:16px system-ui;margin:12px;background:#f3f5f4;color:#182322} nav{display:flex;gap:8px;margin-bottom:12px} main{border:1px solid #bbc7c3;padding:12px} [data-composer]{display:grid;gap:8px;max-width:650px} textarea{min-height:64px;font:inherit} [data-files]{display:flex;flex-wrap:wrap;gap:6px} button{min-height:34px}
+</style>
+<h1>Field dispatch</h1><nav aria-label="Views"><button data-view="inbox">Inbox</button><button data-view="map">Map</button></nav><main data-host></main>
+<template><form data-composer><textarea data-draft aria-label="Dispatch" placeholder="Write a field note"></textarea><div data-files></div><button data-send>Send dispatch</button><output aria-live="polite"></output></form></template>
+<script type="module" src="./app.mjs"></script>
+</html>

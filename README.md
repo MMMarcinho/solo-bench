@@ -237,3 +237,7 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 29：图像草稿切视图后还能发出去
+
+[题目](case/29-dispatch-image-draft/TASK.md) · [评分与校准](grader/29-dispatch-image-draft/code/README.md)
