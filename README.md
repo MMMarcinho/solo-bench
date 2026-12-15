@@ -237,3 +237,7 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 32：异步测试结束后，别把临时属性留在宿主上
+
+[题目](case/32-async-property-scope/TASK.md) · [评分与校准](grader/32-async-property-scope/code/README.md)
