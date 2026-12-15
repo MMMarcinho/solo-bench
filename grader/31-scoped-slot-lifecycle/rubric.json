@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "31-scoped-slot-lifecycle",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "attach",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "isolation",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "ownership",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "restore",
+      "method": "code",
+      "max_score": 30
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium or unusable evaluator fixture is blocked/null."
+}

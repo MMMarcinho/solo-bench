@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "24-parallel-group-snapshot",
+  "task_version": "1.0.0",
+  "title": "并行分组开始前先定好输入",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-parallel-report-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node workflow.mjs <plan.json> <worker.mjs>"
+  ]
+}

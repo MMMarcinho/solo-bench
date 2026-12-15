@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Shift desk</title>
+<button id="enable">Enable</button><button id="disable">Disable</button>
+<button id="native">Update default</button><button id="next">Next shift</button>
+<main></main><script type="module">
+import{makeHost}from './host.mjs';import{enable}from './extension.mjs';
+const host=makeHost(document.querySelector('main'),'detail','notices');
+host.native('detail','Native shift');host.native('notices','Notices');
+let n=1;host.shift('D'+n);
+const owners=[];
+document.querySelector('#enable').onclick=()=>owners.push(enable(host));
+document.querySelector('#disable').onclick=()=>owners.shift()?.();
+document.querySelector('#native').onclick=()=>host.native('detail','New native shift');
+document.querySelector('#next').onclick=()=>host.shift('D'+ ++n);
+</script>

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "25-midnight-bulletin",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "local_labels",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "absolute_times",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "midnight",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "visibility_recovery",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "mounted_continuity",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "No tested Chromium browser or unusable evaluator fixtures => blocked/null."
+}

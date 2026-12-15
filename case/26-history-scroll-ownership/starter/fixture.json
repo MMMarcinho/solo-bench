@@ -1,0 +1,17 @@
+{
+  "prefix":"sent",
+  "group":"inbox",
+  "railHeight":278,
+  "outboundHeight":84,
+  "tailHeight":410,
+  "rows":[
+    {"id":"arch-a","label":"Morning delivery","height":92},
+    {"id":"arch-b","label":"Call log","height":116},
+    {"id":"arch-c","label":"Shelf map","height":85},
+    {"id":"arch-d","label":"Desk note","height":121},
+    {"id":"arch-e","label":"Label check","height":104},
+    {"id":"arch-f","label":"Carton tally","height":113},
+    {"id":"arch-g","label":"Paper count","height":101},
+    {"id":"arch-h","label":"Evening dispatch","height":111}
+  ]
+}

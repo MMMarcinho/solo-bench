@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–13。Case 01/02 共用 code/agent 分工，Case 04–13 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。目前收录 Case 01–32。Case 01/02 共用 code/agent 分工，Case 04–32 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -237,3 +237,79 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 14：导出后，切镜和鼓点仍在指定时间
+
+[题目](case/14-media-cue-timing/TASK.md)验证短片真正导出后，画面切点和音频脉冲仍贴合各自时间网格。以实际解码像素、PCM 与时间戳为证据，[评分说明](grader/14-media-cue-timing/code/README.md)。
+
+## Case 15：移动画面，不要重算静止的正文
+
+[题目](case/15-board-render-isolation/TASK.md)验证高频视口更新不再调用昂贵的历史正文渲染，且增删改仍然正确。通过实际浏览器几何、回调计数、DOM 与控件状态，[评分说明](grader/15-board-render-isolation/code/README.md)。
+
+## Case 16：同名开头不是同一个模块
+
+[题目](case/16-alias-stage-boundary/TASK.md)验证不同别名的匹配边界、优先级和单次改写；通过真实 Node 消费端导入区分正确路径与错误路径，[评分说明](grader/16-alias-stage-boundary/code/README.md)。
+
+## Case 17：启动回执晚于流事件
+
+[题目](case/17-stream-before-receipt/TASK.md)要求按精确配对键保留并补发早到分片和结束事件；[评分器](grader/17-stream-before-receipt/code/README.md)通过真实子进程逐行确认归属、输出顺序和队列清理。
+
+## Case 18：点过按钮，不代表预约成功
+
+[题目](case/18-booking-confirmation/TASK.md)区分同名时段、过期页面和成功回执；[评分器](grader/18-booking-confirmation/code/README.md)用浏览器实际提交与独立的记录、回执核对结果。
+
+## Case 19：多一层宿主，也要点得到画板
+
+[题目](case/19-host-wrapper-layout/TASK.md)要求嵌套宿主中的画板重获侧栏宽度，保留右侧控件，离开画板再恢复旧布局；[评分器](grader/19-host-wrapper-layout/code/README.md)用浏览器几何与实际点击核对。
+
+## Case 20：从一条声音到整颗点阵星球
+
+[题目](case/20-voices-to-globe/TASK.md)以交互报告为参考，要求引语拉远成文字墙，再随滚动连续聚合为由经纬数据驱动的点阵星球。[评分说明](grader/20-voices-to-globe/code/README.md)使用实际 Chromium 画面、经纬变体与键盘交互验证。
+
+## Case 21：归档机重启后，不能再归档一次
+
+[题目](case/21-restart-before-settlement/TASK.md)区分开工前可重试、开工后须等有效回执两种恢复路径。用真实进程强杀、重启和独立动作台账做[评分](grader/21-restart-before-settlement/code/README.md)。
+
+## Case 22：续办清单，别改到最新任务里
+
+[题目](case/22-resumed-task-binding/TASK.md)考察已绑定工作和最近更新项的区分。用独立 CLI 进程、磁盘清单和同名步骤验证[持久归属和原有快捷行为](grader/22-resumed-task-binding/code/README.md)。
+
+## Case 23：发布前先对完整输入验收
+
+[题目](case/23-build-input-preflight/TASK.md)要求在第一次写输出前完成输入盘点和字节摘要核验；[评分](grader/23-build-input-preflight/code/README.md)观察 CLI、文件内容和输出目录事件，能识别先写再撤销。
+
+## Case 24：并行分组开始前先定好输入
+
+[题目](case/24-parallel-group-snapshot/TASK.md)要求并行成员只读进组快照，组结束才提交结果。[评分](grader/24-parallel-group-snapshot/code/README.md)用真实子进程就绪屏障区分隔离和串行执行。
+
+## Case 25：公告栏跨午夜时保持原位
+
+[题目](case/25-midnight-bulletin/TASK.md)同时考察本地日历边界、前台午夜刷新和后台恢复。[评分](grader/25-midnight-bulletin/code/README.md)用 Chromium 检查可见标签、节点保留和无新增请求。
+
+## Case 26：发送时跟随，翻历史时别抢滚动
+
+[题目](case/26-history-scroll-ownership/TASK.md)区分主动发送和手动阅读；[评分](grader/26-history-scroll-ownership/code/README.md)观测真实滚轮、晚到的图片以及稳定行的视口位置。
+
+## Case 27：调色样张：只有拿到图，才算用过
+
+[题目](case/27-delivered-palette/TASK.md) · [评分与校准](grader/27-delivered-palette/code/README.md)
+
+## Case 28：调低历史条数后，下一次请求立即生效
+
+[题目](case/28-warm-history-limit/TASK.md) · [评分与校准](grader/28-warm-history-limit/code/README.md)
+
+## Case 29：图像草稿切视图后还能发出去
+
+[题目](case/29-dispatch-image-draft/TASK.md) · [评分与校准](grader/29-dispatch-image-draft/code/README.md)
+
+## Case 30：导出代码示例，不吞掉正文
+
+[题目](case/30-literal-code-export/TASK.md) · [评分与校准](grader/30-literal-code-export/code/README.md)
+
+## Case 31：插件只接管自己的位置，退出后还给宿主
+
+[题目](case/31-scoped-slot-lifecycle/TASK.md) · [评分与校准](grader/31-scoped-slot-lifecycle/code/README.md)
+
+## Case 32：异步测试结束后，别把临时属性留在宿主上
+
+[题目](case/32-async-property-scope/TASK.md) · [评分与校准](grader/32-async-property-scope/code/README.md)

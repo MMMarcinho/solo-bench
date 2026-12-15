@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "14-media-cue-timing",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "tracks",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "visual",
+      "method": "code",
+      "max_score": 40
+    },
+    {
+      "id": "acoustic",
+      "method": "code",
+      "max_score": 40
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing runtime or reliable evidence is blocked/null."
+}

@@ -1,0 +1,1 @@
+Copy either implementation to export.mjs in an isolated starter copy. Both choose a delimiter not occurring in the payload; one uses tilde blocks and conditional inline padding, the other backtick blocks and unconditional padding for non-all-space spans.

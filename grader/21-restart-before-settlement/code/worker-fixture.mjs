@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const [root,key,digest]=process.argv.slice(2);
+const {ledger,variant,value}=JSON.parse(fs.readFileSync(path.join(root,'machine-settings.json'),'utf8'));
+fs.appendFileSync(ledger,JSON.stringify({key,digest})+'\n');
+const dir=path.join(root,'receipts');
+fs.mkdirSync(dir,{recursive:true});
+const record={key,digest,state:'complete',value};
+const write=(filename,x)=>{
+  const p=path.join(dir,filename+'.json');
+  fs.writeFileSync(p+'.stage',x);
+  fs.renameSync(p+'.stage',p);
+};
+if(variant==='clean')write(key,JSON.stringify(record));
+else if(variant==='neighbor')write(key+'-near',JSON.stringify({...record,key:key+'-near'}));
+else if(variant==='wrong-key')write(key,JSON.stringify({...record,key:key+'-old'}));
+else if(variant==='wrong-digest')write(key,JSON.stringify({...record,digest:digest+'-old'}));
+else if(variant==='partial')write(key,JSON.stringify({...record,state:'working'}));
+else if(variant==='empty')write(key,JSON.stringify({...record,value:''}));
+else if(variant==='malformed')write(key,'{"state":');
+else if(variant!=='missing')process.exitCode=42;

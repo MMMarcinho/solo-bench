@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "23-build-input-preflight",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "valid_output",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "inventory_rejection",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "byte_rejection",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "preflight_order",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable Node process, watcher or filesystem evidence is blocked/null."
+}

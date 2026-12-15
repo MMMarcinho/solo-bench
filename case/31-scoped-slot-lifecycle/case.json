@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "31-scoped-slot-lifecycle",
+  "task_version": "1.0.0",
+  "title": "插件只接管自己的位置，退出后还给宿主",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-shift-slot-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "enable(host) and visible host DOM"
+  ]
+}

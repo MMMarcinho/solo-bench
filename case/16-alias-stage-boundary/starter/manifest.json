@@ -1,0 +1,11 @@
+{
+  "aliases":[{"kind":"literal","from":"#","to":"~/active"},{"kind":"directory","from":"/visual","to":"~/active"},{"kind":"package","from":"studio","to":"~/active"}],
+  "modules":{
+    "~/active":"modules/active/index.mjs",
+    "~/active/panel":"modules/active/panel.mjs",
+    "#topic":"modules/stock/index.mjs",
+    "#/panel":"modules/stock/panel.mjs",
+    "/visual-backup/panel":"modules/stock/panel.mjs",
+    "studio-next":"modules/stock/index.mjs"
+  }
+}

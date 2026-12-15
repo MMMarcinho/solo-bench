@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "29-dispatch-image-draft",
+  "task_version": "1.0.0",
+  "title": "图像草稿切视图后还能发出去",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-dispatch-image-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "data-view, data-active-view, data-draft, data-send, data-remove-image",
+    "GET /config.json and configured multipart POST"
+  ]
+}

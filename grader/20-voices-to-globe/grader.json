@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "20-voices-to-globe",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 90000
+  }
+}

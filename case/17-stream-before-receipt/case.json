@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "17-stream-before-receipt",
+  "task_version": "1.0.0",
+  "title": "启动回执晚于流事件：归属正确的任务",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-subtitle-routing-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node bridge.mjs (JSONL over stdin/stdout)"
+  ]
+}
