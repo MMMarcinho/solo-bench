@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "paragraph",
+    "text": "Start here"
+  },
+  {
+    "kind": "inline",
+    "text": "`item`"
+  },
+  {
+    "kind": "block",
+    "text": "one\n```\ntwo"
+  },
+  {
+    "kind": "paragraph",
+    "text": "Continue here"
+  }
+]

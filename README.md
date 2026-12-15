@@ -237,3 +237,11 @@ python3 tools/create-candidate.py --case 13-build-ownership /tmp/build-owner-can
 node grader/run.mjs --case 13-build-ownership --mode code \
   --candidate /tmp/build-owner-candidate --output /tmp/build-owner-result
 ```
+
+## Case 30：导出代码示例，不吞掉正文
+
+[题目](case/30-literal-code-export/TASK.md) · [评分与校准](grader/30-literal-code-export/code/README.md)
+
+## Case 31：插件只接管自己的位置，退出后还给宿主
+
+[题目](case/31-scoped-slot-lifecycle/TASK.md) · [评分与校准](grader/31-scoped-slot-lifecycle/code/README.md)

@@ -1,0 +1,1 @@
+Copy either extension.mjs or alternate.mjs to a fresh starter copy as extension.mjs. The first shares one registration per host and tracks ownership; the second gives each caller an independent registration using the host's reversible overlay stack.
