@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "18-booking-confirmation",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "selection",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "readback",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "stale_no_write",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "no_false_success",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable Chromium or offline fixture evidence is blocked/null."
+}

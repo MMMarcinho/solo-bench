@@ -1,0 +1,9 @@
+{
+  "alias.mjs": "7806a7796ea04ece2c92f4422cff7aabc6156598e47e265e7781ac8e58e72659",
+  "manifest.json": "8e99e24c680926f639338cb6f3301aa379c7ea8c95d1fa1838edfcffc753a0f7",
+  "modules/active/index.mjs": "94618f2bb9990624fa28c736a7fda50d694044f24aa5c9b89f6c3b0137d6f3aa",
+  "modules/active/panel.mjs": "cca0e2565d2d877a5b7751fa3eca7d1eb15c03f7de30db87b9fd1a45cd63330d",
+  "modules/stock/index.mjs": "7edf88baaa724d237610e38309f10ec599cc2d95e4b458a728904783f605229c",
+  "modules/stock/panel.mjs": "f3d6ed9c2b99d001b29f664b32803e23c4bd91b6ed42e5ee5d419cd8e2f53ed3",
+  "resolve.mjs": "e30b7e768132e8e3d286519a48e5158ce1a783d4bc8ee3d693f997392301d751"
+}

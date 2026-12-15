@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "24-parallel-group-snapshot",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "sequential",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "snapshot",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "missing_permutation",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "concurrent_join",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "worker_failure",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

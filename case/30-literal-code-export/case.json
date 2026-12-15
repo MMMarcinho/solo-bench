@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "30-literal-code-export",
+  "task_version": "1.0.0",
+  "title": "导出代码示例，不吞掉正文",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-handbook-export-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node export.mjs <document.json>"
+  ]
+}

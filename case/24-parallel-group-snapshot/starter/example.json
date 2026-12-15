@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "site": "west"
+  },
+  "steps": [
+    {
+      "parallel": [
+        {
+          "set": "edition",
+          "value": "fresh"
+        },
+        {
+          "run": "copy",
+          "args": [
+            {
+              "from": "site"
+            }
+          ],
+          "save": "origin"
+        }
+      ]
+    },
+    {
+      "set": "backup",
+      "value": {
+        "from": "edition"
+      }
+    }
+  ]
+}

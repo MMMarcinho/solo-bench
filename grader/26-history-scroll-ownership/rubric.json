@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "case_id": "26-history-scroll-ownership",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "latest_send",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "smooth_travel",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "active_growth",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "reader_hold",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "send_reclaims",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "rail_only",
+      "method": "code",
+      "max_score": 5
+    },
+    {
+      "id": "reduced_motion",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium, evaluator inputs or reliable browser evidence is blocked/null."
+}

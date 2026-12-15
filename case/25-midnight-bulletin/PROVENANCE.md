@@ -1,0 +1,1 @@
+This case, interface, sample records and verification fixtures were written independently as synthetic materials. They model a local calendar rollover in a long-lived bulletin view; no existing project code, content or assets are redistributed.

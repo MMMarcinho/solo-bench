@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "16-alias-stage-boundary",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "literal",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "directory",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "package",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "composition",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing runtime or reliable evidence is blocked/null."
+}

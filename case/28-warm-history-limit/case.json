@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "28-warm-history-limit",
+  "task_version": "1.0.0",
+  "title": "调低历史条数后，下一次请求立即生效",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-notebook-cache-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node send.mjs <workspace> <endpoint> <prompt>"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "27-delivered-palette",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "preview",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "delivered_image",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "accounting",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "failure_no_publication",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing evaluator infrastructure or invalid seed is blocked/null."
+}

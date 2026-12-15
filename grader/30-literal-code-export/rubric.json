@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "30-literal-code-export",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "plain",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "inline",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "block",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "mixed",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

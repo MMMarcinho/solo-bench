@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "28-warm-history-limit",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "prefix",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "zero",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "restore",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "readonly",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "transport",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

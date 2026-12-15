@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "29-dispatch-image-draft",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 65000
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "19-host-wrapper-layout",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "reclaimed_pointer",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "rail_preserved",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "boundary_hit",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "normal_restored",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable browser or evaluator evidence is blocked/null."
+}

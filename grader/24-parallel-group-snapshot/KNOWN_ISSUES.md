@@ -1,0 +1,1 @@
+The frozen starter leaks assignments depending on group member order. The grading fixture exercises only single-level valid plans, distinct group write targets, and finite independent workers; validation of arbitrary input, nested groups, and cancellation/rollback are not required.

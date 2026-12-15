@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pattern room</title>
+<link rel="stylesheet" href="./host.css">
+<div id="demo" style="position:fixed;inset:0 0 auto;padding:6px">
+  <label><input id="mode" type="checkbox"> Board mode</label>
+  <label><input id="wrapped" type="checkbox" checked> Wrapper host</label>
+  <output id="receipt"></output>
+</div>
+<script type="module">
+import {sampleHost} from './host.mjs';
+import {attachBoard} from './layout.mjs';
+const mode=document.querySelector('#mode'), wrapped=document.querySelector('#wrapped');
+let shell, board;
+function mount(){
+  board?.dispose(); shell?.remove();
+  shell=sampleHost(document,wrapped.checked?{navDepth:2,boardDepth:1,railDepth:1}:{});
+  document.body.append(shell);
+  shell.addEventListener('click',e=>{ if(e.target.matches('button'))document.querySelector('#receipt').value=e.target.dataset.part; });
+  board=attachBoard(shell); update();
+}
+function update(){board.setMode(mode.checked?'board':'normal');}
+mode.onchange=update;
+wrapped.onchange=mount;
+mount();
+</script>
+</html>

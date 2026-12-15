@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "18-booking-confirmation",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 60000
+  }
+}

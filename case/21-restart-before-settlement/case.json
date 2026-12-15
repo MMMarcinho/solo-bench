@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "21-restart-before-settlement",
+  "task_version": "1.0.0",
+  "title": "归档机重启后，不能再归档一次",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-archive-ledger-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node host.mjs <workspace> <request.json> <worker.mjs>",
+    "Node IPC checkpoint"
+  ]
+}

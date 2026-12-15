@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "32-async-property-scope",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "async_visible",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "rejection_restore",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "shape_restore",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "nested_scope",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "locked",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>漂流展板</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px system-ui;margin:24px;background:#f6f4ee;color:#252724}
+#board{margin-top:12px;width:min(800px,100%);height:350px;position:relative;overflow:auto;border:1px solid #888}
+article{padding:12px;margin:8px;width:275px;border:1px solid #969689;background:#fff}
+label{display:block} button{margin-right:8px}
+</style>
+<h1>漂流展板</h1>
+<button id="move">平移</button><button id="zoom">缩放</button><button id="refresh">更新记录</button>
+<output id="count"></output><div id="board"></div>
+<script type="module">
+import {Board} from './board.js';
+let paints=0, x=0, scale=1, revision=0;
+const body=document.querySelector('#count');
+const records=[{id:'r1',text:'西门速写'},{id:'r2',text:'蓝色长椅'},{id:'r3',text:'玻璃拱廊'}];
+const board=new Board(document.querySelector('#board'),{renderBody(record){
+  body.textContent='正文渲染次数：'+(++paints);
+  const wrap=document.createElement('div'), heading=document.createElement('strong'), label=document.createElement('label');
+  heading.textContent=record.text;
+  const check=document.createElement('input'); check.type='checkbox';
+  label.append(check,' 标记已核对');
+  wrap.append(heading,label);
+  return wrap;
+}});
+board.setRecords(records);
+const show=()=>board.setViewport({x,y:12,scale});
+document.querySelector('#move').onclick=()=>{x+=24;show();};
+document.querySelector('#zoom').onclick=()=>{scale=scale===1?1.25:1;show();};
+document.querySelector('#refresh').onclick=()=>{
+  records[1]={...records[1],text:'蓝色长椅 · 修订 '+(++revision)};
+  board.setRecords([...records]);
+};
+</script>
