@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "35-local-growth-chain",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 55000
+  }
+}

@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const [target,kind='reference']=process.argv.slice(2);
+const root=new URL('../../../',import.meta.url);
+const suffix='35-local-growth-chain', src=new URL('case/'+suffix+'/starter/',root),refs=new URL('reference/'+suffix+'/',root);
+const allowed=['baseline','reference','observer','direct','global','fixed-delta','touching','screen-coordinates','repack'];
+assert(allowed.includes(kind),'Unknown control');
+fs.cpSync(src,target,{recursive:true,errorOnExist:true,force:false});
+if(kind==='baseline')process.exit(0);
+const p=path.join(target,'reflow.mjs');
+let code=fs.readFileSync(new URL(kind==='observer'?'observer.mjs':'reflow.mjs',refs),'utf8');
+function substitute(from,to){assert(code.includes(from),from);code=code.replace(from,to);}
+if(kind==='direct')substitute('settled.set(row.id,next + card.offsetHeight);','settled.set(row.id,prior + card.offsetHeight);');
+if(kind==='global')substitute('prev.y<row.y && Math.min(prev.x+prev.width,row.x+row.width)>Math.max(prev.x,row.x)','prev.y<row.y');
+if(kind==='fixed-delta')substitute('if (next !== prior) card.style.top = next + \'px\';',"if (next !== prior) { next = prior + 39; card.style.top = next + 'px'; }");
+if(kind==='touching')substitute('>Math.max(prev.x,row.x)','>=Math.max(prev.x,row.x)');
+if(kind==='screen-coordinates')substitute('next + card.offsetHeight','next + card.getBoundingClientRect().height');
+if(kind==='repack')substitute('notice() {}',"notice() { for (const row of order) elements.get(row.id).style.top = row.y + 'px'; }");
+fs.writeFileSync(p,code);
