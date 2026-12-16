@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "case_id": "34-note-locate",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "forward",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "reverse_clear",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "whole_frame",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "passive_camera",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "locate",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "native_controls",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Browser, fixture or evidence infrastructure unavailable is blocked/null."
+}

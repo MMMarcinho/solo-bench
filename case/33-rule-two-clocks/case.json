@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "33-rule-two-clocks",
+  "task_version": "1.0.0",
+  "title": "回到当时，只用当时知道的规则",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-rule-archive-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node kiosk.mjs query ARCHIVE SCOPE EFFECTIVE_DAY KNOWN_BY_DAY"
+  ]
+}
