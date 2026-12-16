@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet hours</title>
+<style>
+body { font: 16px system-ui; margin: 24px; color: #142238; background: #f5f7ff }
+button { font: inherit; margin: 4px; padding: 6px 10px }
+aside { position: fixed; inset: 20vh 0 0 auto; width: min(85vw,24rem); background: white; border: 1px solid #9aa6ba; padding: 16px }
+[data-portal] { position: fixed; top: 12px; right: 12px; padding: 12px; background: #fcdab4; border: 2px solid #713f25 }
+</style>
+<main><h1>Quiet hours</h1><button data-open>Morning settings</button><button data-open>Night settings</button></main>
+<aside id="quiet-panel" data-drawer aria-label="Schedule preferences" role="dialog" hidden>
+  <h2>Schedule preferences</h2>
+  <button data-drawer-key="cancel">Cancel</button>
+  <button data-picker-trigger>Time zone</button>
+  <button data-drawer-key="save">Apply</button>
+</aside>
+<div data-layers></div>
+<script type="module" src="./host.mjs"></script>
+</html>

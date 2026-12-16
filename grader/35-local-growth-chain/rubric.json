@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "35-local-growth-chain",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "load_boundary",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "relay_minimum",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "component_boundary",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "quiet_camera",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable Chromium, controlled asset delivery or evidence is blocked/null."
+}

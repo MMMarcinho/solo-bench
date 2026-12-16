@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "36-drawer-key-ownership",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {"id":"drawer_cycle","method":"code","max_score":20},
+    {"id":"inactive_layers","method":"code","max_score":30},
+    {"id":"active_layers","method":"code","max_score":30},
+    {"id":"return_focus","method":"code","max_score":20}
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium or invalid evaluator configuration is blocked/null."
+}
