@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "38-browser-launch-receipt",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "managed_mode",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "system_order",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "override",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "failed_launch",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "no_candidate",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
