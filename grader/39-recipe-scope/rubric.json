@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "39-recipe-scope",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "inventory",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "inspect",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "execution",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "refusal",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "worker_failure",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
