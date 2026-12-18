@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "41-offline-review-set",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "pair_names",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "editable_snapshot",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "text_index",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "offline_replay",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "overview",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

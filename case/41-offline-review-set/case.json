@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "41-offline-review-set",
+  "task_version": "1.0.0",
+  "title": "导出能独立回放的评审三件套",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-offline-review-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "index.html?project=/fixture.json",
+    "revision picker and downloads",
+    "offline #revision, #replay, #cue"
+  ]
+}
