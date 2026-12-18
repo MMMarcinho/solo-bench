@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "40-empty-catalog-envelope",
+  "task_version": "1.0.0",
+  "title": "没找到，不等于读失败",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-empty-catalog-envelope-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "CATALOG_FILE path and on-disk JSON catalogue",
+    "node catalog.mjs all [--json]",
+    "node catalog.mjs find QUERY [--json]"
+  ]
+}
