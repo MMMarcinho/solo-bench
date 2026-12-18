@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "43-exact-length-backfill",
+  "task_version": "1.0.0",
+  "title": "计数可以重算，原文不能变",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-exact-length-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "protected_fixtures": [
+    "meter.mjs"
+  ],
+  "evaluation_hooks": [
+    "LABEL_FILE JSON",
+    "node labels.mjs measure|revise|show"
+  ]
+}

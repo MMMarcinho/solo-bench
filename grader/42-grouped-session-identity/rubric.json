@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "42-grouped-session-identity",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "inventory",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "visibility",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "current",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "navigation",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": []
+}
