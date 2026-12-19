@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "46-incremental-record-decoder",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 55000
+  }
+}
