@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "45-checkpoint-alias",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "default",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "aliases",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "resume",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "noops",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
