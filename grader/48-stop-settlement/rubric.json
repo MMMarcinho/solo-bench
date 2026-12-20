@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "48-stop-settlement",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "busy_until_terminal",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "deadline",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "deduplicate",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "cleanup",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "synchronous",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}
