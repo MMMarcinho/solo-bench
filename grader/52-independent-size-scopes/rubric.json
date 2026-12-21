@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "52-independent-size-scopes",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "shell_scope",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "pane_scope",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "zoom_stability",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "draft_continuity",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Chromium 或评测设施不可用时 blocked/null。"
+}

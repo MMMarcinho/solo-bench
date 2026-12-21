@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "51-run-ledger-collisions",
+  "task_version": "1.0.0",
+  "title": "同一刻开工，不该只剩一份记录",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-run-ledger-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node ledger.mjs record LABEL START OUTCOME",
+    "node ledger.mjs list",
+    "RUN_LEDGER local directory"
+  ]
+}
