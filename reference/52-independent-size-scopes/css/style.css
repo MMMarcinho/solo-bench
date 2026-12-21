@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html { font: 16px sans-serif; }
+body { margin: 0; padding: 10px; }
+#pane { width: min(100%, var(--limit, 600px)); margin-top: 12px; outline: 1px solid #aaa; }
+#draft { display: block; width: 100%; min-height: 70px; }
+[hidden] { display: none; }
+#nav-wide,#tools-full {display:none}
+@media (min-width: 720px) {
+ #nav-wide {display:block}
+ #nav-compact {display:none}
+}
+#pane { container-type: inline-size; }
+@container (min-width: 360px) {
+ #tools-full {display:block}
+ #tools-compact {display:none}
+}

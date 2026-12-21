@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "51-run-ledger-collisions",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 40000
+  }
+}

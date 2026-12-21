@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "52-independent-size-scopes",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 65000
+  }
+}
