@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "49-linked-display-reload",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "identity",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "settings",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "fresh",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "read_only",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "failed_atomic",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

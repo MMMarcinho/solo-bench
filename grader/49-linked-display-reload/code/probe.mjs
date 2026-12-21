@@ -1,0 +1,44 @@
+import os from 'node:os';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {isDeepStrictEqual} from 'node:util';
+const [entry,raw]=process.argv.slice(2),seed=Number(raw);
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'display-probe-'));
+const f=path.join(root,'table.json'), source=path.join(root,'展示 #'), external=path.join(root,'elsewhere');
+const link='展示 #/sheet.json', suffix=(seed*7919).toString(36), first='panel-'+suffix, second='reserve-'+suffix, shared='echo-'+suffix;
+const one='初版-'+suffix,two='改版-'+suffix, other='边栏-'+suffix;
+const records=[{id:first,link,enabled:false},{id:second,link:'side.json'},{id:shared,link,enabled:true},{id:'inherits-'+suffix,link},{id:'override-'+suffix,link:'side.json',enabled:true}];
+if(seed%2) records.reverse();
+const obj={records}, checks={};
+const save=(file,value)=>fs.writeFileSync(file,JSON.stringify(value));
+const active=path.join(root,'external-a.json'), replacement=path.join(root,'external-b.json');
+const invoke=()=>{const r=spawnSync(process.execPath,[entry,f],{cwd:external,encoding:'utf8',timeout:1700,maxBuffer:65536,env:{PATH:process.env.PATH??''}});let value;try{value=JSON.parse(r.stdout)}catch{};return {status:r.status,text:r.stdout??'',value};};
+const record=(key,ok,reason)=>checks[key]={ok,reason:ok?'':reason};
+const extract=(r,key)=>r.status===0&&Array.isArray(r.value)?r.value.map(v=>v?.[key]):null;
+const snap=()=>Object.fromEntries(fs.readdirSync(root,{recursive:true}).sort().map(file=>{const p=path.join(root,file),s=fs.lstatSync(p);return [file,s.isSymbolicLink()?['link',fs.readlinkSync(p)]:s.isDirectory()?['dir']:['file',s.mtimeMs,fs.readFileSync(p,'base64')]];}));
+try{
+ fs.mkdirSync(source);fs.mkdirSync(external);save(f,obj);
+ save(active,{message:one,defaultEnabled:true,id:'label-v1'});
+ save(replacement,{message:two,defaultEnabled:false,id:'label-v2'});
+ save(path.join(root,'side.json'),{message:other,defaultEnabled:false});
+ save(path.join(source,'orphan.json'),{message:'orphan',defaultEnabled:true});
+ fs.symlinkSync('../external-a.json',path.join(root,link));
+ const beforeA=snap(), a=invoke(), afterA=snap();
+ // Rebuild by swapping the artifact behind the same linked path; neither table nor link changes.
+ fs.renameSync(replacement,active);
+ const beforeB=snap(), b=invoke(), afterB=snap();
+ const keysOk=r=>r.status===0&&Array.isArray(r.value)&&r.value.every(v=>isDeepStrictEqual(Object.keys(v??{}).sort(),['enabled','id','message']));
+ record('identity',[a,b].every(r=>keysOk(r)&&isDeepStrictEqual(extract(r,'id'),records.map(x=>x.id))),'Registration identity, order or shape changed');
+ const settings=activeDefault=>records.map(x=>x.enabled??(x.link===link?activeDefault:false));
+ record('settings',isDeepStrictEqual(extract(a,'enabled'),settings(true))&&isDeepStrictEqual(extract(b,'enabled'),settings(false)),'Saved true/false or target default was not respected');
+ const msgs=v=>records.map(x=>x.link===link?v:other);
+ record('fresh',isDeepStrictEqual(extract(a,'message'),msgs(one))&&isDeepStrictEqual(extract(b,'message'),msgs(two)),'Same link did not load rebuilt content');
+ record('read_only',isDeepStrictEqual(beforeA,afterA)&&isDeepStrictEqual(beforeB,afterB),'Launch modified its profile or local inputs');
+ fs.unlinkSync(active);
+ const gone=invoke();
+ fs.writeFileSync(active,'{malformed');
+ const broken=invoke();
+ record('failed_atomic',[gone,broken].every(r=>typeof r.status==='number'&&r.status!==0&&!r.text.trim()),'Missing/broken input did not fail without partial stdout');
+ console.log(JSON.stringify(checks));
+} finally {fs.rmSync(root,{force:true,recursive:true});}
