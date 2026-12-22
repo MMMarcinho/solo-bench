@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "54-versioned-preview-review",
+  "task_version": "1.0.0",
+  "title": "版式试读：只打开获确认的那一稿",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-versioned-preview-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "Static browser page and reviewQueue demo"
+  ]
+}

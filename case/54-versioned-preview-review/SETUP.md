@@ -1,0 +1,1 @@
+在 `starter/` 执行 `python3 -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 `http://127.0.0.1:8000`。确认服务是本地可控的演示队列：通过界面发起请求，DevTools 控制台调用 `reviewQueue.pending()` 查看待答请求，然后用 `reviewQueue.answer(ticket, true)` 或 `false` 模拟结果。可按不同时序答复。提交仅需候选工作目录中的源码。
