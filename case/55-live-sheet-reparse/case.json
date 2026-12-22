@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "55-live-sheet-reparse",
+  "task_version": "1.0.0",
+  "title": "直播清单：续写省功，改稿不串行",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-live-sheet-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "protected_fixtures": [
+    "console.mjs",
+    "meter.mjs"
+  ],
+  "evaluation_hooks": [
+    "node console.mjs"
+  ]
+}
