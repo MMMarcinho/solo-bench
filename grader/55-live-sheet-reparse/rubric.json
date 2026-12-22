@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "55-live-sheet-reparse",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "complete",
+      "max_score": 20,
+      "method": "code"
+    },
+    {
+      "id": "append",
+      "max_score": 30,
+      "method": "code"
+    },
+    {
+      "id": "revision",
+      "max_score": 30,
+      "method": "code"
+    },
+    {
+      "id": "repeat",
+      "max_score": 10,
+      "method": "code"
+    },
+    {
+      "id": "reopen",
+      "max_score": 10,
+      "method": "code"
+    }
+  ],
+  "gates": []
+}
