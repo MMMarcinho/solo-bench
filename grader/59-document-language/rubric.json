@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "59-document-language",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "language",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "interaction",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "authored",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "invalid",
+      "method": "code",
+      "max_score": 20
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing browser or invalid evaluator configuration is blocked/null."
+}

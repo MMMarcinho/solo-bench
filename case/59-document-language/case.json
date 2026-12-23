@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "59-document-language",
+  "task_version": "1.0.0",
+  "title": "离线工作坊手册的文档语言隔离",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-document-language-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node publish.mjs <bundle.json> <output.html> [snapshot-id]"
+  ]
+}

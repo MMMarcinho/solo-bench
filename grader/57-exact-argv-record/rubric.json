@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "57-exact-argv-record",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {"id":"literal_defaults","method":"code","max_score":15},
+    {"id":"option_positions","method":"code","max_score":25},
+    {"id":"option_terminator","method":"code","max_score":15},
+    {"id":"invalid_arguments","method":"code","max_score":25},
+    {"id":"durable_updates","method":"code","max_score":20}
+  ],
+  "gates": []
+}
