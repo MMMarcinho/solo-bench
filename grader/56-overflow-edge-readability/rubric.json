@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "56-overflow-edge-readability",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "exact_fit",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "edge_direction",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "content_change",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "viewport_change",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "ordinary_controls",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing browser, invalid evaluator data or unreadable screenshot evidence yields blocked/null."
+}

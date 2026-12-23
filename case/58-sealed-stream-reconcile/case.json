@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "58-sealed-stream-reconcile",
+  "task_version": "1.0.0",
+  "title": "直播助手：完整快照不是新的文字分片",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-sealed-segments-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node desk.mjs (逐行 JSON 标准输入输出)"
+  ]
+}
