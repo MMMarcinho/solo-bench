@@ -1,0 +1,4 @@
+{
+  "working": {"locale":"fr","title":"Atelier du matin","body":"Tracez deux chemins & comparez les résultats.","fieldLabel":"Votre observation"},
+  "snapshots": [{"id":"earlier","document":{"title":"Morning practice","body":"Describe a <shape>.","fieldLabel":"Your note"}}]
+}

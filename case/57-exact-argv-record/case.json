@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "57-exact-argv-record",
+  "task_version": "1.0.0",
+  "title": "命令行登记：不要把选项吞进备注",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-register-argv-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "REGISTER_STORE=<json-file> node register.mjs put <argv>"
+  ]
+}
