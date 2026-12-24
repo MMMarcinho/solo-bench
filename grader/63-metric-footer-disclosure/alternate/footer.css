@@ -1,0 +1,6 @@
+.stats.footer-managed:not(.footer-open){flex-wrap:nowrap;align-items:center;min-width:0}
+.stats.footer-managed:not(.footer-open)>[data-kind]{flex:1 1 0;min-width:0;overflow:hidden}
+.stats.footer-managed:not(.footer-open)>[data-kind]>span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.stats.footer-managed>.footer-toggle{flex:0 0 auto;white-space:nowrap}
+.stats.footer-managed.footer-open>[data-kind]{flex:1 1 100%;text-align:left;white-space:normal;min-width:0}
+.stats.footer-managed.footer-open>button span{display:block;overflow-wrap:anywhere}

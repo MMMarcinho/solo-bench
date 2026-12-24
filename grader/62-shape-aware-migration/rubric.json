@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "62-shape-aware-migration",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "fresh",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "legacy",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "mixed",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "constraint",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "repeat",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "error",
+      "method": "code",
+      "max_score": 5
+    }
+  ],
+  "gates": []
+}

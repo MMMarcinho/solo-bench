@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–32。Case 01/02 共用 code/agent 分工，Case 04–32 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。目前收录 Case 01–32、62–63。Case 01/02 共用 code/agent 分工，Case 04–32、62–63 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -313,3 +313,11 @@ node grader/run.mjs --case 13-build-ownership --mode code \
 ## Case 32：异步测试结束后，别把临时属性留在宿主上
 
 [题目](case/32-async-property-scope/TASK.md) · [评分与校准](grader/32-async-property-scope/code/README.md)
+
+## Case 62：档案目录：结构驱动的可重入升级
+
+[题目](case/62-shape-aware-migration/TASK.md) · [评分与校准](grader/62-shape-aware-migration/code/README.md)
+
+## Case 63：统计区按需展开且保留宿主行为
+
+[题目](case/63-metric-footer-disclosure/TASK.md) · [评分与校准](grader/63-metric-footer-disclosure/code/README.md)
