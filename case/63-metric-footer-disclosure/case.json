@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "63-metric-footer-disclosure",
+  "task_version": "1.0.0",
+  "title": "统计区按需展开且保留宿主行为",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-metric-footer-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "protected_fixtures": [
+    "index.html",
+    "host.mjs",
+    "serve.mjs"
+  ],
+  "evaluation_hooks": [
+    "installFooters(container) and explicit refresh/dispose",
+    "native detail buttons and accessibility DOM"
+  ]
+}

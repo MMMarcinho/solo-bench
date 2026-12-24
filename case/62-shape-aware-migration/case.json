@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "62-shape-aware-migration",
+  "task_version": "1.0.0",
+  "title": "档案目录：结构驱动的可重入升级",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-local-catalog-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node catalog.mjs <database path>"
+  ]
+}
