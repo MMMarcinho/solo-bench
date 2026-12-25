@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "id": "north",
+      "name": "Route notes",
+      "span": 2
+    },
+    {
+      "id": "south",
+      "name": "Supply list",
+      "span": 1
+    },
+    {
+      "id": "east",
+      "name": "Field report",
+      "span": 1
+    }
+  ]
+}
