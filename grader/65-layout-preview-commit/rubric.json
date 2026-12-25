@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "case_id": "65-layout-preview-commit",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "previewGeometry",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "deferMutation",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "commitUndo",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "escape",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "touchCancel",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "noChange",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "keyboardMode",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Missing Chromium or invalid fixture is blocked/null."
+}
