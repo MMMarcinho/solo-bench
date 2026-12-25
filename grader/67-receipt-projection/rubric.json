@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "67-receipt-projection",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "literal",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "origin",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "identity",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "shape",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "recompute",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}
