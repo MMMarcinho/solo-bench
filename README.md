@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–32。Case 01/02 共用 code/agent 分工，Case 04–32 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。目前收录 Case 01–32、70–71。Case 01/02 共用 code/agent 分工，Case 04 及后续各题有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -313,3 +313,11 @@ node grader/run.mjs --case 13-build-ownership --mode code \
 ## Case 32：异步测试结束后，别把临时属性留在宿主上
 
 [题目](case/32-async-property-scope/TASK.md) · [评分与校准](grader/32-async-property-scope/code/README.md)
+
+## Case 70：预览依赖指向读取时的产出者
+
+[题目](case/70-plan-provenance/TASK.md) · [评分与校准](grader/70-plan-provenance/code/README.md)
+
+## Case 71：展示绑定与交互写入目标独立
+
+[题目](case/71-control-binding/TASK.md) · [评分与校准](grader/71-control-binding/code/README.md)
