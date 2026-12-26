@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "68-final-selection-exposure",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 60000
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "68-final-selection-exposure",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "rank",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "selected",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "excluded",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "readonly",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "durable",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
