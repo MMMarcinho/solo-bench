@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "74-linked-placards",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "projection",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "local",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "reference",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "archive",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "backup",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}
