@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "73-ref-integration",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "feature",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "squash",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "reverted",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "committed",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "unknown",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "readonly",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

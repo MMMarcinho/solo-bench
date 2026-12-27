@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Equipment display</title>
+<style>body{font:16px system-ui;max-width:32rem;margin:4rem auto}output{display:block;padding:1rem;background:#e8f2ec;margin:1rem 0;font-size:1.25rem}</style>
+<h1>Equipment display</h1><output id="screen"></output><button id="burst">Burst</button> <button id="switch">Switch</button>
+<script type="module">
+import {attach} from './panel.mjs';
+const panel=attach(document.querySelector('#screen'));
+let board='north', seq=0;
+const snapshot=(b,n)=>({seq:n,label:b,value:20+n%17});
+panel.select(board,snapshot(board,seq));
+document.querySelector('#burst').onclick=()=>{const b=board;let n=0;const timer=setInterval(()=>{panel.update(b,snapshot(b,++seq));if(++n===80)clearInterval(timer)},12)};
+document.querySelector('#switch').onclick=()=>{board=board==='north'?'south':'north';panel.select(board,snapshot(board,++seq))};
+</script>
