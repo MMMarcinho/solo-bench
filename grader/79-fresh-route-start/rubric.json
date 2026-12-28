@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "79-fresh-route-start",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "route",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "reset",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "isolate",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "snapshot",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "reload",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable browser or invalid grader configuration is blocked/null."
+}
