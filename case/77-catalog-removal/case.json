@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "77-catalog-removal",
+  "task_version": "1.0.0",
+  "title": "目录删除：按编号定位，按关系清理",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-catalog-removal-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "CLI remove.mjs <db> --ids <csv> or --label <label>"
+  ]
+}
