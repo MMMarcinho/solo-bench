@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "81-receipt-component",
+  "task_version": "1.0.0",
+  "title": "展件回执的关联高亮",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-receipt-component-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node panel.mjs via JSON lines stdin/stdout"
+  ]
+}

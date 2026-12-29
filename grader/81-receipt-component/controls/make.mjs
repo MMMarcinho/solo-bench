@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const [out,mode]=process.argv.slice(2);
+let src=fs.readFileSync(new URL('../../../reference/81-receipt-component/panel.mjs',import.meta.url),'utf8');
+if(mode==='untyped')src=src.replace('JSON.stringify([r.kind,r.value])','r.value');
+else if(mode==='reset')src=src.replace('if(scope!==cmd.scope||!cmd.nodes.some(n=>n.id===selected))selected=null;','selected=null;');
+else if(mode==='stale')src=src.replace('scope=cmd.scope;nodes=cmd.nodes;','scope=cmd.scope;nodes=[...nodes.filter(n=>!cmd.nodes.some(m=>m.id===n.id)),...cmd.nodes];');
+else if(mode==='scope')src=src.replace('scope!==cmd.scope||','');
+else throw Error('unknown mode');
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'panel.mjs'),src);
