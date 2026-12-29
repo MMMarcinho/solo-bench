@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "83-packed-consumer-boundaries",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "core_isolation",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "host_peer",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "legacy_identity",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "distribution",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "style_export",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
