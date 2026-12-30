@@ -11,10 +11,34 @@ const source=fs.realpathSync(values.candidate),before=fingerprint(source),output
 fs.mkdirSync(output);
 const report={schema_version:'1.0',case_id:id,task_version:task.task_version,grader_version:rubric.grader_version,candidate_fingerprint:before.fingerprint,criteria:[],environment:{node:process.version,platform:process.platform}};
 const rows={}, evidence='observations.json';
+// Fix the scoring denominator before running any candidate action.
+const plan={
+ debounce:['before last input deadline','one final write','no clean rewrite'],
+ submit:['identity and value present before dispatch','repeat event, stable identity and no rewrites'],
+ pagehide:['synchronous latest empty commit','idempotent and timer canceled','reload restores flushed record','actual browser navigation persisted'],
+ visibility:['visible is no-op','hidden synchronous commit','no duplicate writes'],
+ ownership:['switch saves previous and restores target','remount flushes same slot','old timers cannot write stale or early new draft','new owner eventual commit','return to former slot'],
+};
+class PlanError extends Error {}
+if (rubric.criteria.length!==Object.keys(plan).length ||
+    rubric.criteria.some(c=>!Object.hasOwn(plan,c.id))) throw new PlanError('Rubric/observation plan mismatch');
 let browser,server;
 const key=s=>'exhibit:draft:'+s;
 const record=(s,id,text)=>[key(s),JSON.stringify({id,text})];
-const add=(criterion,check,ok,actual)=>{(rows[criterion]??=[]).push({check,ok:Boolean(ok),actual});};
+const add=(criterion,check,ok,actual)=>{
+ const observed=rows[criterion]??=[];
+ if(plan[criterion][observed.length]!==check)throw new PlanError('Unexpected observation: '+criterion+'/'+check);
+ observed.push({check,ok:Boolean(ok),status:ok?'passed':'failed',actual});
+};
+function incomplete(criterion,error) {
+ const observed=rows[criterion]??=[],reason=String(error).slice(0,300);
+ const remaining=plan[criterion].slice(observed.length);
+ if(!remaining.length)throw error;
+ for(const [i,check] of remaining.entries()) observed.push({
+  check,ok:false,status:i===0?'failed':'not_observed',
+  reason:i===0?reason:'Scenario could not reach this interaction after the earlier failure',
+ });
+}
 try{
  const {chromium}=await import('playwright');
  browser=await chromium.launch({ headless:true,...(values.chromium?{executablePath:values.chromium}:{})});
@@ -38,7 +62,7 @@ try{
  async function session(criterion,seed,scenario){
   const ctx=await browser.newContext();
   await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
-  const p=await ctx.newPage();p.setDefaultTimeout(2000);
+  const p=await ctx.newPage();p.setDefaultTimeout(2000);let crashed=false;p.on('crash',()=>{crashed=true;});
   try{
    await p.goto(base+'/probe');
    await p.evaluate(entries=>{localStorage.setItem('unrelated','untouched');for(const [k,v] of entries)localStorage.setItem(k,v);},seed);
@@ -51,10 +75,15 @@ try{
    await p.clock.install({time:new Date('2024-07-01T00:00:00Z')});
    await p.clock.pauseAt(new Date('2024-07-01T00:00:01Z'));
    await p.goto(base+'/',{waitUntil:'load'});
-   await p.locator('[data-note]').waitFor();
-   await scenario(p);
-  }catch(e){add(criterion,'scenario execution',false,String(e).slice(0,300));}
-  finally{await ctx.close();}
+   try {
+    await p.locator('[data-note]').waitFor();
+    await scenario(p);
+    if((rows[criterion]?.length??0)!==plan[criterion].length)throw new PlanError('Scenario omitted a planned observation: '+criterion);
+   } catch(e) {
+    if(e instanceof PlanError || crashed || !browser.isConnected() || p.isClosed())throw e;
+    incomplete(criterion,e);
+   }
+  }finally{await ctx.close();}
  }
  await session('debounce',[record('north','fixed-A','entry')],async p=>{
   await fill(p,'first');await tick(p,250);await fill(p,'浮雕 final');await tick(p,300);let x=await sample(p);
@@ -92,9 +121,10 @@ try{
   await p.locator('[data-slot]').selectOption('north');x=await sample(p);add('ownership','return to former slot',x.note==='N latest'&&x.drafts.north?.id==='N-71'&&count(x)===1,x);
  });
  report.criteria=rubric.criteria.map(c=>{
-  const checks=rows[c.id]??[],passed=checks.filter(x=>x.ok).length;
-  const score=checks.length?Math.floor(c.max_score*passed/checks.length):0;
-  return {...c,status:score===c.max_score?'passed':score?'partial':'failed',score,evidence:[evidence],reason:passed+'/'+checks.length+' observed checks passed'};
+  const checks=rows[c.id]??[],total=plan[c.id].length,passed=checks.filter(x=>x.ok).length;
+  if(checks.length!==total)throw new PlanError('Incomplete observation ledger: '+c.id);
+  const score=Math.floor(c.max_score*passed/total);
+  return {...c,status:score===c.max_score?'passed':score?'partial':'failed',score,evidence:[evidence],reason:passed+'/'+total+' planned checks passed'};
  });
 }catch(e){
  report.criteria=rubric.criteria.map(c=>emptyCriterion(c,'blocked','Infrastructure: '+String(e).slice(0,250)));
