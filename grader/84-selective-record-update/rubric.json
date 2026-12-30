@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "84-selective-record-update",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "preserve",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "explicit-empty",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "ordered-tags",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "reject-invalid",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "atomic-failure",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "identity",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}
