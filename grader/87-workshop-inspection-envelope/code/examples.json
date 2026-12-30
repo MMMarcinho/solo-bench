@@ -133,8 +133,7 @@
             "min": 0,
             "max": 8
           }
-        ],
-        "transit": []
+        ]
       },
       "expected": [
         {
