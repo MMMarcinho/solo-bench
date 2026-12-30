@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "86-lifecycle-draft-flush",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "debounce",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "submit",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "pagehide",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "visibility",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "ownership",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": []
+}

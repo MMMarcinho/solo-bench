@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "87-workshop-inspection-envelope",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "weighted",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "transit",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "distance",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "rank",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "profiles",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}
