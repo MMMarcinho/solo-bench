@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "91-exhibit-arrival-deadline",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "deadline",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "both_flags",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "terminal_precedence",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "arrival_fallback",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "no_reassignment",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}
