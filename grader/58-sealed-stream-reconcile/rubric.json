@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "58-sealed-stream-reconcile",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "live_chunks",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "snapshot_suffix",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "sealed_identity",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "finish_boundary",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "contradiction",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "45-checkpoint-alias",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 55000
+  }
+}

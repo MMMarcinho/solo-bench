@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "38-browser-launch-receipt",
+  "task_version": "1.0.0",
+  "title": "路径存在，不等于浏览器已启动",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-launch-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node launcher.mjs CONFIG"
+  ]
+}

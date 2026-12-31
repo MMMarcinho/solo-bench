@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "54-versioned-preview-review",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 35000
+  }
+}

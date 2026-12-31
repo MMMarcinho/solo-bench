@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "78-worker-stream-lifetime",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "correlation",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "timeout",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "close",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "transport",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "late",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "50-sound-preview-handoff",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "availability",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "delivery",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "lease",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "same_object",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "inflight",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

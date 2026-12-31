@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "45-checkpoint-alias",
+  "task_version": "1.0.0",
+  "title": "换了展签，入库流程不能少一步",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-checkpoint-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "protected_fixtures": [
+    "ledger.mjs"
+  ],
+  "evaluation_hooks": [
+    "node shelve.mjs LEDGER ITEM",
+    "protected writer and durable receipts"
+  ]
+}

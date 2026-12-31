@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "75-link-motion",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 60000
+  }
+}

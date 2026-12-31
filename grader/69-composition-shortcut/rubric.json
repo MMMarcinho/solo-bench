@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "case_id": "69-composition-shortcut",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "real_ime",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "modern",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "legacy",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "cancel",
+      "method": "code",
+      "max_score": 10
+    },
+    {
+      "id": "editing",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "button",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Required browser or composition probe unavailable means blocked/null."
+}

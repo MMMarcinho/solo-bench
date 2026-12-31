@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>录音校听台</title>
+<style>
+*{box-sizing:border-box}body{margin:20px;font:16px system-ui;background:#eee;color:#24252b} main{display:flex;gap:20px}
+[data-rail]{width:200px;height:260px;overflow:auto;background:white;padding:8px;flex:none}
+[data-note]{height:52px;border:3px solid transparent;background:#eff1f7;margin:0 0 3px;padding:8px;display:flex;justify-content:space-between;align-items:center}
+[data-board]{position:relative;width:620px;height:330px;overflow:hidden;background:#dce2ec}
+[data-scene]{position:absolute;width:1500px;height:500px;transform-origin:0 0}
+[data-origin]{position:absolute;top:0;left:0;width:1px;height:1px}
+[data-anchor]{position:absolute;top:0;left:100px;width:1px;height:1px}
+[data-take]{position:absolute;width:180px;height:132px;background:white;border:3px solid transparent;padding:10px}
+.related{border-color:#123fa4}
+[data-take] h2{font-size:16px;margin:0 0 8px}[data-copy]{font:15px monospace;margin:12px 0;user-select:text;white-space:pre}
+[data-preview]{padding:8px}dialog{border:1px solid #666}button{cursor:pointer}
+.pad{height:88px}
+</style>
+<h1>录音校听台</h1>
+<main><div data-rail aria-label="校听备注"></div><div data-board aria-label="录音画板"><div data-scene><i data-origin></i><i data-anchor></i></div></div></main>
+<dialog aria-label="试听"><p data-preview-name></p><form method="dialog"><button>关闭</button></form></dialog>
+<script type="module" src="./app.mjs"></script>

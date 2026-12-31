@@ -1,0 +1,1 @@
+{"screens":[{"slug":"desk","title":"入口","links":[{"label":"去看地图","href":"/screens/map?from=desk#next"}]},{"slug":"map","title":"地图","links":[{"label":"回入口","href":"/screens/desk"}]}]}

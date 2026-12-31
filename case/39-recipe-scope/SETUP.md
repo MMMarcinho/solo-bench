@@ -1,0 +1,1 @@
+需要 Node.js 24+，无需安装依赖。进入任意演示工作区，设置 RECIPE_HOME 为个人清单目录，再用候选文件的绝对路径执行 `node /path/to/recipes.mjs list`。例如将 `{"name":"label","stamp":"demo","defaultBatch":"demo batch"}` 放进项目的 `.recipes/example.json`，列表应包含 project 项。运行时由环境变量 RECIPE_WORKER 指定固定本地 Node 脚本，脚本的四个位置参数依次是名称、作用域、印记、批号。

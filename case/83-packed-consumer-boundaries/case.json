@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "83-packed-consumer-boundaries",
+  "task_version": "1.0.0",
+  "title": "拆开的 SDK，真正由消费者安装",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-packed-consumer-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "npm",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node build.mjs <output-directory>"
+  ]
+}

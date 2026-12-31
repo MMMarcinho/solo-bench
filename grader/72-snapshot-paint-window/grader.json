@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "72-snapshot-paint-window",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 45000
+  }
+}

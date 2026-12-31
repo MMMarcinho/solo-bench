@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "53-baseline-patch-roundtrip",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "committed",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "mixed",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "working",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "noop",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "preserve",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

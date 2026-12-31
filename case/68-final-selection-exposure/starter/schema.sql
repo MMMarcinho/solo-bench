@@ -1,0 +1,2 @@
+CREATE TABLE albums(id INTEGER PRIMARY KEY, room TEXT NOT NULL, title TEXT NOT NULL, priority INTEGER NOT NULL, shown INTEGER NOT NULL, last_shown TEXT);
+CREATE TABLE album_tags(album_id INTEGER NOT NULL REFERENCES albums(id), tag TEXT NOT NULL, PRIMARY KEY(album_id,tag));

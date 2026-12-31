@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "64-atomic-bulletin",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "success",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "update_failure",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "create_failure",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "retry",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "unrelated",
+      "method": "code",
+      "max_score": 5
+    },
+    {
+      "id": "read_only",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "64-atomic-bulletin",
+  "task_version": "1.0.0",
+  "title": "公告及其区域关联必须原子更新",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-atomic-bulletin-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node bulletin.mjs put|get DATABASE INPUT"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "61-optional-journal-relay",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "native_outcome",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "local_streams",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "healthy_relay",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "failed_relay",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "disabled",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

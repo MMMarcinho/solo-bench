@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "47-dual-runtime-package",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "built",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "node",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "register",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "instances",
+      "method": "code",
+      "max_score": 35
+    }
+  ],
+  "gates": []
+}

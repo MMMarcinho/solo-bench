@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "88-authoritative-archive",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "qualified",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "authority",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "pending",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "archive",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "replay",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

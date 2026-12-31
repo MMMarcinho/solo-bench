@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "72-snapshot-paint-window",
+  "task_version": "1.0.0",
+  "title": "连续快照下仍能及时看到仪表板进展",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-meter-paint-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "attach(root) and visible DOM text"
+  ]
+}

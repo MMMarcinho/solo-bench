@@ -1,0 +1,566 @@
+{
+  "deadline": [
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 99,
+        "locations": [],
+        "blocked": [],
+        "events": [
+          {
+            "at": 9,
+            "type": "tick"
+          },
+          {
+            "at": 10,
+            "type": "tick"
+          },
+          {
+            "at": 11,
+            "type": "tick"
+          },
+          {
+            "at": 12,
+            "type": "tick"
+          }
+        ]
+      },
+      "keys": [
+        "status",
+        "at"
+      ],
+      "expected": [
+        [
+          "active",
+          9
+        ],
+        [
+          "active",
+          10
+        ],
+        [
+          "expired",
+          11
+        ],
+        [
+          "expired",
+          11
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 0,
+        "arrivalAt": 99,
+        "locations": [],
+        "blocked": [],
+        "events": [
+          {
+            "at": 0,
+            "type": "tick"
+          },
+          {
+            "at": 0,
+            "type": "tick"
+          },
+          {
+            "at": 1,
+            "type": "tick"
+          }
+        ]
+      },
+      "keys": [
+        "status",
+        "at"
+      ],
+      "expected": [
+        [
+          "active",
+          0
+        ],
+        [
+          "active",
+          0
+        ],
+        [
+          "expired",
+          1
+        ]
+      ]
+    }
+  ],
+  "both_flags": [
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 99,
+        "locations": [],
+        "blocked": [],
+        "events": [
+          {
+            "at": 2,
+            "type": "check"
+          },
+          {
+            "at": 2,
+            "type": "check"
+          },
+          {
+            "at": 3,
+            "type": "pack"
+          }
+        ]
+      },
+      "keys": [
+        "packed",
+        "checked",
+        "status"
+      ],
+      "expected": [
+        [
+          false,
+          true,
+          "active"
+        ],
+        [
+          false,
+          true,
+          "active"
+        ],
+        [
+          true,
+          true,
+          "complete"
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 99,
+        "locations": [],
+        "blocked": [],
+        "events": [
+          {
+            "at": 1,
+            "type": "pack"
+          },
+          {
+            "at": 3,
+            "type": "pack"
+          },
+          {
+            "at": 10,
+            "type": "check"
+          }
+        ]
+      },
+      "keys": [
+        "packed",
+        "checked",
+        "status"
+      ],
+      "expected": [
+        [
+          true,
+          false,
+          "active"
+        ],
+        [
+          true,
+          false,
+          "active"
+        ],
+        [
+          true,
+          true,
+          "complete"
+        ]
+      ]
+    }
+  ],
+  "terminal_precedence": [
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 5,
+        "locations": [
+          "p",
+          "q"
+        ],
+        "blocked": [
+          "p"
+        ],
+        "events": [
+          {
+            "at": 1,
+            "type": "pack"
+          },
+          {
+            "at": 5,
+            "type": "check"
+          },
+          {
+            "at": 6,
+            "type": "release",
+            "location": "p"
+          },
+          {
+            "at": 13,
+            "type": "tick"
+          }
+        ]
+      },
+      "keys": [
+        "status",
+        "at",
+        "packed",
+        "checked",
+        "arrival",
+        "blocked"
+      ],
+      "expected": [
+        [
+          "active",
+          1,
+          true,
+          false,
+          null,
+          [
+            "p"
+          ]
+        ],
+        [
+          "complete",
+          5,
+          true,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ],
+        [
+          "complete",
+          5,
+          true,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ],
+        [
+          "complete",
+          5,
+          true,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 3,
+        "arrivalAt": 4,
+        "locations": [
+          "p",
+          "q"
+        ],
+        "blocked": [
+          "p"
+        ],
+        "events": [
+          {
+            "at": 1,
+            "type": "check"
+          },
+          {
+            "at": 4,
+            "type": "pack"
+          },
+          {
+            "at": 4,
+            "type": "release",
+            "location": "p"
+          }
+        ]
+      },
+      "keys": [
+        "status",
+        "at",
+        "packed",
+        "checked",
+        "arrival",
+        "blocked"
+      ],
+      "expected": [
+        [
+          "active",
+          1,
+          false,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ],
+        [
+          "expired",
+          4,
+          false,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ],
+        [
+          "expired",
+          4,
+          false,
+          true,
+          null,
+          [
+            "p"
+          ]
+        ]
+      ]
+    }
+  ],
+  "arrival_fallback": [
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 2,
+        "locations": [
+          "north",
+          "east",
+          "west"
+        ],
+        "blocked": [
+          "west",
+          "north"
+        ],
+        "events": [
+          {
+            "at": 1,
+            "type": "tick"
+          },
+          {
+            "at": 2,
+            "type": "tick"
+          }
+        ]
+      },
+      "keys": [
+        "arrival",
+        "blocked"
+      ],
+      "expected": [
+        [
+          null,
+          [
+            "north",
+            "west"
+          ]
+        ],
+        [
+          "east",
+          [
+            "north",
+            "west"
+          ]
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 0,
+        "locations": [
+          "a",
+          "b"
+        ],
+        "blocked": [
+          "a",
+          "b"
+        ],
+        "events": [
+          {
+            "at": 0,
+            "type": "tick"
+          },
+          {
+            "at": 1,
+            "type": "tick"
+          },
+          {
+            "at": 1,
+            "type": "release",
+            "location": "b"
+          },
+          {
+            "at": 1,
+            "type": "release",
+            "location": "b"
+          }
+        ]
+      },
+      "keys": [
+        "arrival",
+        "blocked"
+      ],
+      "expected": [
+        [
+          null,
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          null,
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "b",
+          [
+            "a"
+          ]
+        ],
+        [
+          "b",
+          [
+            "a"
+          ]
+        ]
+      ]
+    }
+  ],
+  "no_reassignment": [
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 1,
+        "locations": [
+          "a",
+          "b"
+        ],
+        "blocked": [
+          "a"
+        ],
+        "events": [
+          {
+            "at": 1,
+            "type": "tick"
+          },
+          {
+            "at": 1,
+            "type": "release",
+            "location": "a"
+          },
+          {
+            "at": 2,
+            "type": "tick"
+          },
+          {
+            "at": 3,
+            "type": "check"
+          }
+        ]
+      },
+      "keys": [
+        "arrival",
+        "blocked"
+      ],
+      "expected": [
+        [
+          "b",
+          [
+            "a"
+          ]
+        ],
+        [
+          "b",
+          []
+        ],
+        [
+          "b",
+          []
+        ],
+        [
+          "b",
+          []
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 4,
+        "locations": [
+          "first"
+        ],
+        "blocked": [
+          "first"
+        ],
+        "events": [
+          {
+            "at": 1,
+            "type": "tick"
+          },
+          {
+            "at": 4,
+            "type": "tick"
+          },
+          {
+            "at": 5,
+            "type": "release",
+            "location": "first"
+          },
+          {
+            "at": 6,
+            "type": "tick"
+          }
+        ]
+      },
+      "keys": [
+        "arrival"
+      ],
+      "expected": [
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          "first"
+        ],
+        [
+          "first"
+        ]
+      ]
+    },
+    {
+      "input": {
+        "deadline": 10,
+        "arrivalAt": 0,
+        "locations": [],
+        "blocked": [],
+        "events": []
+      },
+      "keys": [
+        "arrival"
+      ],
+      "expected": []
+    }
+  ]
+}

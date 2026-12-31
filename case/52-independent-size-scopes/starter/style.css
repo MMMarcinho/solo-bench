@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+html { font: 16px sans-serif; }
+body { margin: 0; padding: 10px; }
+#pane { width: min(100%, var(--limit, 600px)); margin-top: 12px; outline: 1px solid #aaa; }
+#draft { display: block; width: 100%; min-height: 70px; }
+[hidden] { display: none; }

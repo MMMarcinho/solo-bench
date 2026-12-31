@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "78-worker-stream-lifetime",
+  "task_version": "1.0.0",
+  "title": "有状态加工流：一个传输故障结束整个流",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-worker-stream-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "openStream(worker, {timeoutMs})"
+  ]
+}

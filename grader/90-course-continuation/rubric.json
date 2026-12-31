@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "90-course-continuation",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "migration",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "durable_data",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "transitions",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "replay_credit",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "invalid_boundary",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

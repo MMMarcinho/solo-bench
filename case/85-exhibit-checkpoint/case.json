@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "85-exhibit-checkpoint",
+  "task_version": "1.0.0",
+  "title": "离线展厅：恢复进行中的布展任务",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-exhibit-checkpoint-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node checkpoint.mjs STORE.json; one JSON request on stdin"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "76-ordered-packet-delivery",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "text_exact",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "mixed_order",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "unsupported",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "read_failure",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "settle",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

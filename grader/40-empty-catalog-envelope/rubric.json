@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "40-empty-catalog-envelope",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "empty_store",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "filtered_empty",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "nonempty",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "failure",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "human",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

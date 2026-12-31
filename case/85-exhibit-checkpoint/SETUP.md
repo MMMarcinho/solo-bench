@@ -1,0 +1,1 @@
+Node.js 20+，无需 npm 依赖。将候选副本放在独立目录，创建 STORE.json，例如 `{"preferences":{"theme":"mint"},"history":[]}`，按照 TASK.md 的请求 JSON 通过 stdin 运行。仅交付 checkpoint.mjs；评测资料不进入候选目录。

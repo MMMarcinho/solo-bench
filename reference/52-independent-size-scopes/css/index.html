@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作面板</title><link rel="stylesheet" href="./style.css">
+<body>
+<header>
+<nav id="nav-wide"><button>工作台</button><button>资料</button></nav>
+<nav id="nav-compact"><button>目录</button></nav>
+</header>
+<label>面板上限 <input id="pane-limit" type="number" value="600"> CSS px</label>
+<main id="pane">
+<div id="tools-full"><button>插入引用</button><button>校对草稿</button></div>
+<div id="tools-compact"><button>工具</button></div>
+<label for="draft">草稿</label>
+<textarea id="draft"></textarea>
+</main>
+<script src="./layout.js"></script>
+</body></html>

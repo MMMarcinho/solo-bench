@@ -1,0 +1,6 @@
+[
+  {"id":"r-online","scope":"east","effectiveDay":15,"recordedDay":9,"value":"预约领取"},
+  {"id":"r-local","scope":"east","effectiveDay":1,"recordedDay":1,"value":"柜台登记"},
+  {"id":"r-hybrid","scope":"east","effectiveDay":12,"recordedDay":22,"value":"柜台或预约"},
+  {"id":"r-west","scope":"west","effectiveDay":16,"recordedDay":20,"value":"人工核验"}
+]

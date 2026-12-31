@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "72-snapshot-paint-window",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "progress",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "budget",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "tail",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "ownership",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Unavailable Chromium or invalid grader fixture is blocked/null."
+}

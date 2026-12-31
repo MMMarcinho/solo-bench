@@ -1,0 +1,1 @@
+运行 `python3 -m http.server 8080 --bind 127.0.0.1`，用 Chromium 打开 /。无需 npm 或账号。评分器安装仓库 grader 的 Playwright 依赖并使用本地 Chromium。
