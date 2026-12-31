@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "43-exact-length-backfill",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "backfill",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "enabled_edit",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "off",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "readonly",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

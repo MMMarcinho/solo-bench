@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "35-local-growth-chain",
+  "task_version": "1.0.0",
+  "title": "图片长高，只挪必要的卡",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-local-growth-chain-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "fixture.json, data-ready",
+    "data-board, data-scene, data-axis, data-card, data-body, data-photo, data-action"
+  ]
+}

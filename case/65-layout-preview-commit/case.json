@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "65-layout-preview-commit",
+  "task_version": "1.0.0",
+  "title": "版面拖动只预览，释放才提交",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-trail-layout-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "data-grid, data-section, data-resize, data-guide",
+    "data-span, data-mode, data-undo",
+    "trail-layout-v1"
+  ]
+}

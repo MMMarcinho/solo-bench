@@ -1,0 +1,1 @@
+Copy either `scanner.mjs` or `native.mjs` to `register.mjs` in a fresh starter copy. The first uses an explicit argument scanner and the second uses Node's native parseArgs token metadata; both validate before any file write. References are kept outside candidate input.

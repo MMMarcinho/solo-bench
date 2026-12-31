@@ -1,0 +1,15 @@
+{
+  "camera":{"x":23,"y":15,"scale":0.94},
+  "railScroll":18,
+  "notes":[
+    {"id":"cue-j","label":"同一处备注","take":"track-s"},
+    {"id":"cue-k","label":"同一处备注","take":"track-w"},
+    {"id":"cue-p","label":"同一处备注","take":"track-s"},
+    {"id":"cue-d","label":"同一处备注","take":null}
+  ],
+  "takes":[
+    {"id":"track-b","title":"空白备选","x":370,"y":78,"copy":"Silent room notes"},
+    {"id":"track-w","title":"远处片段","x":880,"y":72,"copy":"Afternoon textures"},
+    {"id":"track-s","title":"可见片段","x":150,"y":83,"copy":"Morning room tone"}
+  ]
+}

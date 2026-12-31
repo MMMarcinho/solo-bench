@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "46-incremental-record-decoder",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "framing",
+      "max_score": 20,
+      "method": "code"
+    },
+    {
+      "id": "unicode",
+      "max_score": 30,
+      "method": "code"
+    },
+    {
+      "id": "live",
+      "max_score": 25,
+      "method": "code"
+    },
+    {
+      "id": "eof",
+      "max_score": 15,
+      "method": "code"
+    },
+    {
+      "id": "invalid",
+      "max_score": 10,
+      "method": "code"
+    }
+  ],
+  "gates": []
+}

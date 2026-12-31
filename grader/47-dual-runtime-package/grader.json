@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "47-dual-runtime-package",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 25000
+  }
+}

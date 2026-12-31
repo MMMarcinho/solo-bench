@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "82-scaled-comparison",
+  "task_version": "1.0.0",
+  "title": "样张对照：逻辑尺寸一致，历史目标不随草稿漂移",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-scaled-comparison-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "data-snapshot, data-density, data-edit",
+    "img[data-reference], img[data-target], img[data-draft]",
+    "data-pair"
+  ]
+}

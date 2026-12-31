@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "77-catalog-removal",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "id_selection",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "label_selection",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "link_cleanup",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "repeat_receipts",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "invalid_no_write",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

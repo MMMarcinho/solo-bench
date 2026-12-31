@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "85-exhibit-checkpoint",
+  "grader_version": "1.0.1",
+  "criteria": [
+    {
+      "id": "progress_roundtrip",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "replacement",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "preserve_other",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "identity_geometry",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "invalid_boundary",
+      "method": "code",
+      "max_score": 25
+    }
+  ],
+  "gates": []
+}

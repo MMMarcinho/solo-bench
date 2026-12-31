@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "46-incremental-record-decoder",
+  "task_version": "1.0.0",
+  "title": "记录到了，就立即交付",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-incremental-record-decoder-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "decoder.mjs: async iterable decode(source)"
+  ]
+}

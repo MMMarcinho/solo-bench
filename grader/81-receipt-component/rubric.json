@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "81-receipt-component",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "transitive",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "typed_identity",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "hover",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "bridge_refresh",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "scope_clear",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

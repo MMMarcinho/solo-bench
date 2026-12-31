@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "63-metric-footer-disclosure",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "compact",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "expand_and_native",
+      "method": "code",
+      "max_score": 30
+    },
+    {
+      "id": "editor_independence",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "rebuild",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "dispose",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

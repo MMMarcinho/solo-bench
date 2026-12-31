@@ -1,0 +1,1167 @@
+{
+  "weighted": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            9,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            0,
+            3
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "a",
+            "budget": 5,
+            "min": 0,
+            "max": 8
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "a",
+          "targets": [
+            {
+              "target": [
+                0,
+                3
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 1,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 0,
+                  "col": 3,
+                  "cost": 5,
+                  "steps": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            4,
+            null,
+            1
+          ],
+          [
+            2,
+            1,
+            null,
+            1
+          ],
+          [
+            5,
+            1,
+            null,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            2,
+            3
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "b",
+            "budget": 4,
+            "min": 0,
+            "max": 8
+          }
+        ]
+      },
+      "expected": [
+        {
+          "id": "b",
+          "targets": [
+            {
+              "target": [
+                2,
+                3
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 4,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 4,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transit": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            0,
+            3
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "d",
+            "budget": 4,
+            "min": 0,
+            "max": 5
+          }
+        ],
+        "transit": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "d",
+          "targets": [
+            {
+              "target": [
+                0,
+                3
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 3,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 3,
+                  "cost": 4,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            null,
+            null,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            1,
+            2
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "e",
+            "budget": 3,
+            "min": 0,
+            "max": 4
+          }
+        ],
+        "transit": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "e",
+          "targets": [
+            {
+              "target": [
+                1,
+                2
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 3,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "distance": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "sensor",
+            "budget": 10,
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "sensor",
+          "targets": [
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                }
+              ]
+            },
+            {
+              "target": [
+                0,
+                0
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            0,
+            2
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "zero",
+            "budget": 2,
+            "min": 0,
+            "max": 0
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "zero",
+          "targets": [
+            {
+              "target": [
+                0,
+                2
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 2,
+                  "steps": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rank": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ]
+        ],
+        "start": [
+          2,
+          0
+        ],
+        "targets": [
+          [
+            1,
+            2
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "sort",
+            "budget": 5,
+            "min": 0,
+            "max": 9
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "sort",
+          "targets": [
+            {
+              "target": [
+                1,
+                2
+              ],
+              "origins": [
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 5,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            1,
+            1
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "sort",
+            "budget": 6,
+            "min": 0,
+            "max": 8
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "sort",
+          "targets": [
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 1,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "targets": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "all",
+            "budget": 10,
+            "min": 0,
+            "max": 9
+          },
+          {
+            "id": "tight",
+            "budget": 1,
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "none",
+            "budget": 0,
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "all-again",
+            "budget": 10,
+            "min": 0,
+            "max": 9
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "all",
+          "targets": [
+            {
+              "target": [
+                2,
+                2
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 5,
+                  "steps": 3
+                }
+              ]
+            },
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 5,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tight",
+          "targets": [
+            {
+              "target": [
+                2,
+                2
+              ],
+              "origins": []
+            },
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "targets": [
+            {
+              "target": [
+                2,
+                2
+              ],
+              "origins": []
+            },
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": []
+            }
+          ]
+        },
+        {
+          "id": "all-again",
+          "targets": [
+            {
+              "target": [
+                2,
+                2
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 5,
+                  "steps": 3
+                }
+              ]
+            },
+            {
+              "target": [
+                1,
+                1
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 1,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 0,
+                  "cost": 2,
+                  "steps": 2
+                },
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 1
+                },
+                {
+                  "row": 2,
+                  "col": 1,
+                  "cost": 3,
+                  "steps": 3
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 2
+                },
+                {
+                  "row": 2,
+                  "col": 2,
+                  "cost": 4,
+                  "steps": 4
+                },
+                {
+                  "row": 1,
+                  "col": 2,
+                  "cost": 5,
+                  "steps": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "start": [
+          0,
+          1
+        ],
+        "targets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "profiles": [
+          {
+            "id": "exact",
+            "budget": 1,
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "narrow",
+            "budget": 0,
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "wide",
+            "budget": 1,
+            "min": 0,
+            "max": 2
+          }
+        ],
+        "transit": []
+      },
+      "expected": [
+        {
+          "id": "exact",
+          "targets": [
+            {
+              "target": [
+                0,
+                0
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 0,
+                  "steps": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "targets": [
+            {
+              "target": [
+                0,
+                0
+              ],
+              "origins": []
+            }
+          ]
+        },
+        {
+          "id": "wide",
+          "targets": [
+            {
+              "target": [
+                0,
+                0
+              ],
+              "origins": [
+                {
+                  "row": 0,
+                  "col": 1,
+                  "cost": 0,
+                  "steps": 0
+                },
+                {
+                  "row": 0,
+                  "col": 0,
+                  "cost": 1,
+                  "steps": 1
+                },
+                {
+                  "row": 0,
+                  "col": 2,
+                  "cost": 1,
+                  "steps": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "51-run-ledger-collisions",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "concurrent",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "projection",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "damaged",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "ordering",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "empty",
+      "method": "code",
+      "max_score": 10
+    }
+  ],
+  "gates": []
+}

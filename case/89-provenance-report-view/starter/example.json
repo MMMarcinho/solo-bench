@@ -1,0 +1,1 @@
+{"scope":"park","records":[{"scope":"park","id":"r1","revision":"v1","parts":[{"id":"p1","text":"巡查结束"},{"id":"p2","text":"【备注】草坪开放"},{"id":"p3","text":"【备注】草坪开放"}]}],"annotations":[{"scope":"park","recordId":"r1","revision":"v1","partId":"p2","origin":"host-note"}]}

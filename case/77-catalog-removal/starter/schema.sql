@@ -1,0 +1,4 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE items(id INTEGER PRIMARY KEY, label TEXT UNIQUE COLLATE NOCASE NOT NULL);
+CREATE TABLE categories(id INTEGER PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE links(item_id INTEGER NOT NULL REFERENCES items(id), category_id INTEGER NOT NULL REFERENCES categories(id), PRIMARY KEY(item_id,category_id));

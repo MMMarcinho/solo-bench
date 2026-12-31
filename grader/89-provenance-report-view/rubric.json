@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "89-provenance-report-view",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "literal",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "identity",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "revision",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "legacy",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "export",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

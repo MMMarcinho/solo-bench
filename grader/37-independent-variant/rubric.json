@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "37-independent-variant",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "allocation",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "navigation",
+      "method": "code",
+      "max_score": 35
+    },
+    {
+      "id": "unchanged_links",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "preservation",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "repeat_and_subset",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": []
+}

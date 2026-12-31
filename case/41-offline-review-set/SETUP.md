@@ -1,0 +1,1 @@
+启动本地静态服务器（例如 Python 3 的 `python3 -m http.server 8000`），在 Chromium 打开 `http://127.0.0.1:8000/`。切换修订、勾选段落，再下载。需要允许站点的多个下载。把 HTML 单独复制到空目录，断网后打开并点击段落。无需 npm、外网或账号；独立 grader 使用 Node.js 24、Playwright 与 Chromium。

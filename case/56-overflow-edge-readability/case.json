@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "56-overflow-edge-readability",
+  "task_version": "1.0.0",
+  "title": "仅在内容被截断的边缘淡出",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-swatch-archive-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "data-rail, data-record, data-caption, data-mark",
+    "gallery:detail and gallery:clear"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "36-drawer-key-ownership",
+  "task_version": "1.0.0",
+  "title": "抽屉和浮层，键盘该听谁的",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-quiet-hours-1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "[data-drawer], [data-open], [data-picker-trigger], [data-portal], actual focus and DOM visibility"
+  ]
+}

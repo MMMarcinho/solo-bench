@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "case_id": "87-workshop-inspection-envelope",
+  "code": {
+    "entrypoint": "code/run.mjs",
+    "timeout_ms": 35000
+  }
+}

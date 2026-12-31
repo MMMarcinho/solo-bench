@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "90-course-continuation",
+  "task_version": "1.0.0",
+  "title": "旧版课程完成后延续新章节",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-course-continuation-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node course.mjs STORE.json with JSON stdin"
+  ]
+}

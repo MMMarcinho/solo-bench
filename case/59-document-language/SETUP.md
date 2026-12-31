@@ -1,0 +1,1 @@
+Node 20+，无额外应用依赖。复制 starter 为候选后，执行 `node publish.mjs sample.json practice.html`，浏览器直接打开 practice.html。也可执行 `node publish.mjs sample.json archived.html earlier`。评测时仅将 TASK、SETUP 和冻结 starter 副本交给被测 Agent。

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "73-ref-integration",
+  "task_version": "1.0.0",
+  "title": "合并状态看目标引用，而不是工作区",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-ref-integration-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node inspect.mjs <repo> <check.json>"
+  ]
+}

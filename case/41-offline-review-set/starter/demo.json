@@ -1,0 +1,1 @@
+{"title":"夜空放映","revisions":[{"id":"edition-a","stops":[{"id":"orbit","title":"行星轨道","cue":"投影从北边亮起"},{"id":"ring","title":"光环","cue":"淡入环形光带"}]},{"id":"edition-b","stops":[{"id":"orbit","title":"轨道修订","cue":"对准天顶"},{"id":"ring","title":"光环","cue":"淡出环形光带"}]}]}

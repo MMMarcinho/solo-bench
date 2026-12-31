@@ -1,6 +1,6 @@
 # solo-bench
 
-一个可扩展的 coding-agent benchmark。目前收录 Case 01–32。Case 01/02 共用 code/agent 分工，Case 04–32 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
+一个可扩展的 coding-agent benchmark。目前收录 Case 01–91。Case 01/02 共用 code/agent 分工，Case 04–91 各有独立 code 评分器，并使用统一的 `grader/run.mjs`、结果 schema 与候选指纹。根目录 `index.html` 是书册目录，可进入 Case 02 的本地参考效果。Case 01 **没有实现移动端答案**；原始上游版本见 [`chatbot-baseline` 的固定 commit](https://github.com/MMMarcinho/chatbot-baseline/tree/609b54a171d6536357810ec9baf1d0785c30fff1)。
 
 新增的 [Case 03：霓虹断线](case/03-cyberpunk-tactics/TASK.md) 是纯 HTML 赛博朋克战棋题目包，当前仅完成出题与空白起点，尚无参考答案或自动评分器。
 
@@ -313,3 +313,239 @@ node grader/run.mjs --case 13-build-ownership --mode code \
 ## Case 32：异步测试结束后，别把临时属性留在宿主上
 
 [题目](case/32-async-property-scope/TASK.md) · [评分与校准](grader/32-async-property-scope/code/README.md)
+
+## Case 33：回到当时，只用当时知道的规则
+
+[题目](case/33-rule-two-clocks/TASK.md) · [评分与校准](grader/33-rule-two-clocks/code/README.md)
+
+## Case 34：悬停只提示，定位才移动
+
+[题目](case/34-note-locate/TASK.md) · [评分与校准](grader/34-note-locate/code/README.md)
+
+## Case 35：图片长高，只挪必要的卡
+
+[题目](case/35-local-growth-chain/TASK.md) · [评分与校准](grader/35-local-growth-chain/code/README.md)
+
+## Case 36：抽屉和浮层，键盘该听谁的
+
+[题目](case/36-drawer-key-ownership/TASK.md) · [评分与校准](grader/36-drawer-key-ownership/code/README.md)
+
+## Case 37：复制出能独立走通的导览变体
+
+[题目](case/37-independent-variant/TASK.md) · [评分与校准](grader/37-independent-variant/README.md)
+
+## Case 38：路径存在，不等于浏览器已启动
+
+[题目](case/38-browser-launch-receipt/TASK.md) · [评分与校准](grader/38-browser-launch-receipt/README.md)
+
+## Case 39：列出来的配方，就是执行的配方
+
+[题目](case/39-recipe-scope/TASK.md) · [评分与校准](grader/39-recipe-scope/README.md)
+
+## Case 40：没找到，不等于读失败
+
+[题目](case/40-empty-catalog-envelope/TASK.md) · [评分与校准](grader/40-empty-catalog-envelope/README.md)
+
+## Case 41：导出能独立回放的评审三件套
+
+[题目](case/41-offline-review-set/TASK.md) · [评分与校准](grader/41-offline-review-set/README.md)
+
+## Case 42：两个排练组，不能进错房间
+
+[题目](case/42-grouped-session-identity/TASK.md) · [评分与校准](grader/42-grouped-session-identity/README.md)
+
+## Case 43：计数可以重算，原文不能变
+
+[题目](case/43-exact-length-backfill/TASK.md) · [评分与校准](grader/43-exact-length-backfill/README.md)
+
+## Case 44：看样、查设备，和真正开印
+
+[题目](case/44-print-job-readiness/TASK.md) · [评分与校准](grader/44-print-job-readiness/README.md)
+
+## Case 45：换了展签，入库流程不能少一步
+
+[题目](case/45-checkpoint-alias/TASK.md) · [评分与校准](grader/45-checkpoint-alias/README.md)
+
+## Case 46：记录到了，就立即交付
+
+[题目](case/46-incremental-record-decoder/TASK.md) · [评分与校准](grader/46-incremental-record-decoder/README.md)
+
+## Case 47：发布物要在两种宿主中真的能运行
+
+[题目](case/47-dual-runtime-package/TASK.md) · [评分与校准](grader/47-dual-runtime-package/README.md)
+
+## Case 48：停机回执不等于设备空闲
+
+[题目](case/48-stop-settlement/TASK.md) · [评分与校准](grader/48-stop-settlement/README.md)
+
+## Case 49：展牌翻新，不重领编号
+
+[题目](case/49-linked-display-reload/TASK.md) · [评分与校准](grader/49-linked-display-reload/code/README.md)
+
+## Case 50：换了播放器，旧预听还在走
+
+[题目](case/50-sound-preview-handoff/TASK.md) · [评分与校准](grader/50-sound-preview-handoff/README.md)
+
+## Case 51：同一刻开工，不该只剩一份记录
+
+[题目](case/51-run-ledger-collisions/TASK.md) · [评分与校准](grader/51-run-ledger-collisions/README.md)
+
+## Case 52：两把尺：外壳与编辑器分别适配
+
+[题目](case/52-independent-size-scopes/TASK.md) · [评分与校准](grader/52-independent-size-scopes/README.md)
+
+## Case 53：把最终文件完整带回起点
+
+[题目](case/53-baseline-patch-roundtrip/TASK.md) · [评分与校准](grader/53-baseline-patch-roundtrip/README.md)
+
+## Case 54：版式试读：只打开获确认的那一稿
+
+[题目](case/54-versioned-preview-review/TASK.md) · [评分与校准](grader/54-versioned-preview-review/README.md)
+
+## Case 55：直播清单：续写省功，改稿不串行
+
+[题目](case/55-live-sheet-reparse/TASK.md) · [评分与校准](grader/55-live-sheet-reparse/README.md)
+
+## Case 56：仅在内容被截断的边缘淡出
+
+[题目](case/56-overflow-edge-readability/TASK.md) · [评分与校准](grader/56-overflow-edge-readability/code/README.md)
+
+## Case 57：命令行登记：不要把选项吞进备注
+
+[题目](case/57-exact-argv-record/TASK.md) · [评分与校准](grader/57-exact-argv-record/code/README.md)
+
+## Case 58：直播助手：完整快照不是新的文字分片
+
+[题目](case/58-sealed-stream-reconcile/TASK.md) · [评分与校准](grader/58-sealed-stream-reconcile/code/README.md)
+
+## Case 59：离线工作坊手册的文档语言隔离
+
+[题目](case/59-document-language/TASK.md) · [评分与校准](grader/59-document-language/code/README.md)
+
+## Case 60：图册交付：不同导出方式保留正确的图片
+
+[题目](case/60-document-media-projection/TASK.md) · [评分与校准](grader/60-document-media-projection/code/README.md)
+
+## Case 61：执行结果和旁路日志不能一起失败
+
+[题目](case/61-optional-journal-relay/TASK.md) · [评分与校准](grader/61-optional-journal-relay/code/README.md)
+
+## Case 62：档案目录：结构驱动的可重入升级
+
+[题目](case/62-shape-aware-migration/TASK.md) · [评分与校准](grader/62-shape-aware-migration/code/README.md)
+
+## Case 63：统计区按需展开且保留宿主行为
+
+[题目](case/63-metric-footer-disclosure/TASK.md) · [评分与校准](grader/63-metric-footer-disclosure/code/README.md)
+
+## Case 64：公告及其区域关联必须原子更新
+
+[题目](case/64-atomic-bulletin/TASK.md) · [评分与校准](grader/64-atomic-bulletin/README.md)
+
+## Case 65：版面拖动只预览，释放才提交
+
+[题目](case/65-layout-preview-commit/TASK.md) · [评分与校准](grader/65-layout-preview-commit/code/README.md)
+
+## Case 66：结构化捕获失败与工作流结算
+
+[题目](case/66-capture-settlement/TASK.md) · [评分与校准](grader/66-capture-settlement/README.md)
+
+## Case 67：工作坊反馈回执的身份投影
+
+[题目](case/67-receipt-projection/TASK.md) · [评分与校准](grader/67-receipt-projection/code/README.md)
+
+## Case 68：图册推荐只记录最终展示
+
+[题目](case/68-final-selection-exposure/TASK.md) · [评分与校准](grader/68-final-selection-exposure/code/README.md)
+
+## Case 69：输入法确认不是发送快捷键
+
+[题目](case/69-composition-shortcut/TASK.md) · [评分与校准](grader/69-composition-shortcut/code/README.md)
+
+## Case 70：预览依赖指向读取时的产出者
+
+[题目](case/70-plan-provenance/TASK.md) · [评分与校准](grader/70-plan-provenance/code/README.md)
+
+## Case 71：展示绑定与交互写入目标独立
+
+[题目](case/71-control-binding/TASK.md) · [评分与校准](grader/71-control-binding/code/README.md)
+
+## Case 72：连续快照下仍能及时看到仪表板进展
+
+[题目](case/72-snapshot-paint-window/TASK.md) · [评分与校准](grader/72-snapshot-paint-window/code/README.md)
+
+## Case 73：合并状态看目标引用，而不是工作区
+
+[题目](case/73-ref-integration/TASK.md) · [评分与校准](grader/73-ref-integration/code/README.md)
+
+## Case 74：馆内标牌：共享定义与展位本地标题
+
+[题目](case/74-linked-placards/TASK.md) · [评分与校准](grader/74-linked-placards/code/README.md)
+
+## Case 75：步道图鉴：动效不能控制导航
+
+[题目](case/75-link-motion/TASK.md) · [评分与校准](grader/75-link-motion/code/README.md)
+
+## Case 76：混合记录：附件未准备好，不发送半成品
+
+[题目](case/76-ordered-packet-delivery/TASK.md) · [评分与校准](grader/76-ordered-packet-delivery/code/README.md)
+
+## Case 77：目录删除：按编号定位，按关系清理
+
+[题目](case/77-catalog-removal/TASK.md) · [评分与校准](grader/77-catalog-removal/code/README.md)
+
+## Case 78：有状态加工流：一个传输故障结束整个流
+
+[题目](case/78-worker-stream-lifetime/TASK.md) · [评分与校准](grader/78-worker-stream-lifetime/code/README.md)
+
+## Case 79：新一轮导览，从干净的起点开始
+
+[题目](case/79-fresh-route-start/TASK.md) · [评分与校准](grader/79-fresh-route-start/code/README.md)
+
+## Case 80：批量校准冷却期
+
+[题目](case/80-calibration-cooldown/TASK.md) · [评分与校准](grader/80-calibration-cooldown/code/README.md)
+
+## Case 81：展件回执的关联高亮
+
+[题目](case/81-receipt-component/TASK.md) · [评分与校准](grader/81-receipt-component/code/README.md)
+
+## Case 82：样张对照：逻辑尺寸一致，历史目标不随草稿漂移
+
+[题目](case/82-scaled-comparison/TASK.md) · [评分与校准](grader/82-scaled-comparison/code/README.md)
+
+## Case 83：拆开的 SDK，真正由消费者安装
+
+[题目](case/83-packed-consumer-boundaries/TASK.md) · [评分与校准](grader/83-packed-consumer-boundaries/code/README.md)
+
+## Case 84：展品登记的局部更新
+
+[题目](case/84-selective-record-update/TASK.md) · [评分与校准](grader/84-selective-record-update/code/README.md)
+
+## Case 85：离线展厅：恢复进行中的布展任务
+
+[题目](case/85-exhibit-checkpoint/TASK.md) · [评分与校准](grader/85-exhibit-checkpoint/SCORING.md)
+
+## Case 86：展柜草稿的生命周期落盘
+
+[题目](case/86-lifecycle-draft-flush/TASK.md) · [评分与校准](grader/86-lifecycle-draft-flush/code/README.md)
+
+## Case 87：工作间巡检覆盖预览
+
+[题目](case/87-workshop-inspection-envelope/TASK.md) · [评分与校准](grader/87-workshop-inspection-envelope/README.md)
+
+## Case 88：仅在可信快照覆盖时升级旧档案
+
+[题目](case/88-authoritative-archive/TASK.md) · [评分与校准](grader/88-authoritative-archive/SCORING.md)
+
+## Case 89：观察报告：区分附注来源与正文
+
+[题目](case/89-provenance-report-view/TASK.md) · [评分与校准](grader/89-provenance-report-view/README.md)
+
+## Case 90：旧版课程完成后延续新章节
+
+[题目](case/90-course-continuation/TASK.md) · [评分与校准](grader/90-course-continuation/SCORING.md)
+
+## Case 91：展品入场：截止前的协作调度
+
+[题目](case/91-exhibit-arrival-deadline/TASK.md) · [评分与校准](grader/91-exhibit-arrival-deadline/SCORING.md)

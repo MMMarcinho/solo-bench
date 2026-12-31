@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "50-sound-preview-handoff",
+  "task_version": "1.0.0",
+  "title": "换了播放器，旧预听还在走",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-sound-preview-handoff-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "createPreview(host)",
+    "host.subscribe availability callbacks and cleanup",
+    "original sound, signal and handle identities"
+  ]
+}

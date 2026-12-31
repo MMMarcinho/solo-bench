@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料样本板</title>
+<style>
+* {box-sizing:border-box}
+body {font:16px system-ui;margin:24px;background:#f5f3ed;color:#1b2632}
+main {max-width:840px;margin:auto}
+nav {display:flex;gap:10px}
+button {font:inherit;padding:6px 10px}
+[data-board] {height:440px;margin-top:16px;position:relative;overflow:hidden;background:#e4e9e4;border:1px solid #b7c0c3}
+[data-scene] {position:absolute;inset:0;transform-origin:0 0}
+[data-axis] {position:absolute;left:0;top:0;width:100px;height:1px;pointer-events:none}
+[data-card] {position:absolute;background:#fff;border-radius:8px;box-shadow:0 0 0 1px #9caba9;overflow:hidden}
+[data-body] {padding:8px;overflow:hidden;font-size:14px}
+[data-card] img {display:block;max-width:none}
+</style>
+</head>
+<body><main>
+  <h1>材料样本板</h1>
+  <nav>
+    <button data-action="load">载入照片</button>
+    <button data-action="same">更新说明</button>
+    <button data-action="shrink">移除照片</button>
+    <button data-action="zoom">换观察比例</button>
+  </nav>
+  <div data-board aria-label="样本板"><div data-scene><i data-axis aria-hidden="true"></i></div></div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>

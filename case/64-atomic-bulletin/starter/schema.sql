@@ -1,0 +1,2 @@
+CREATE TABLE bulletins (id INTEGER PRIMARY KEY AUTOINCREMENT,key TEXT NOT NULL UNIQUE,message TEXT NOT NULL,revision INTEGER NOT NULL CHECK(revision>0));
+CREATE TABLE bulletin_zones (bulletin_id INTEGER NOT NULL REFERENCES bulletins(id) ON DELETE CASCADE,zone TEXT NOT NULL CHECK(length(zone)>0),PRIMARY KEY(bulletin_id,zone));

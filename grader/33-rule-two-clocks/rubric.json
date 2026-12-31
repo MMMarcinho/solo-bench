@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "33-rule-two-clocks",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "effective",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "knowledge",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "corrections",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "scope",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "invalid",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "read_only",
+      "method": "code",
+      "max_score": 5
+    }
+  ],
+  "gates": []
+}

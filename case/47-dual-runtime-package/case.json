@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "47-dual-runtime-package",
+  "task_version": "1.0.0",
+  "title": "发布物要在两种宿主中真的能运行",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-dual-runtime-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "protected_fixtures": [
+    "caption.mjs",
+    "settings.json"
+  ],
+  "evaluation_hooks": [
+    "node build.mjs",
+    "dist/server.mjs Node ESM",
+    "dist/panel.js classic script"
+  ]
+}

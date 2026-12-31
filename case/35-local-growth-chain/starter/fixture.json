@@ -1,0 +1,11 @@
+{
+  "gap": 12,
+  "camera": {"x": 47, "y": 22, "scale": 0.85, "alternateScale": 1.15},
+  "cards": [
+    {"id":"oxide","x":12,"y":13,"width":105,"height":62,"label":"绯色切片"},
+    {"id":"fiber","x":70,"y":87,"width":103,"height":66,"label":"树脂纤维"},
+    {"id":"slate","x":155,"y":171,"width":97,"height":63,"label":"薄层石片"},
+    {"id":"paper","x":285,"y":163,"width":83,"height":58,"label":"拷贝纸"}
+  ],
+  "incoming": {"id":"oxide","src":"/sample.svg"}
+}

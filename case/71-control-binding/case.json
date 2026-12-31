@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "71-control-binding",
+  "task_version": "1.0.0",
+  "title": "展示绑定与交互写入目标独立",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-display-binding-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "mount(root, host)"
+  ]
+}

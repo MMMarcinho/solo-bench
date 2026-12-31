@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "74-linked-placards",
+  "task_version": "1.0.0",
+  "title": "馆内标牌：共享定义与展位本地标题",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-linked-placards-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node placards.mjs <workspace.json> <command JSON>"
+  ]
+}

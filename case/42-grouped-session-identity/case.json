@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "42-grouped-session-identity",
+  "task_version": "1.0.0",
+  "title": "两个排练组，不能进错房间",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-rehearsal-directory-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "directory(state) from directory.mjs"
+  ]
+}

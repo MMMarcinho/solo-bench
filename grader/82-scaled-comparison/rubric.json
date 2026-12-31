@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "82-scaled-comparison",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "snapshot_identity",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "draft_isolation",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "pixel_density",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "aspect_ratio",
+      "method": "code",
+      "max_score": 20
+    },
+    {
+      "id": "responsive",
+      "method": "code",
+      "max_score": 15
+    }
+  ],
+  "gates": [],
+  "pending_policy": "Chromium 或独立证据不可用时 blocked/null。"
+}

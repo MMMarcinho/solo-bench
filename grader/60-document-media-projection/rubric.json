@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "60-document-media-projection",
+  "grader_version": "1.0.0",
+  "criteria": [
+    {
+      "id": "selected_page",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "working_edit",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "backup_roundtrip",
+      "method": "code",
+      "max_score": 25
+    },
+    {
+      "id": "assistant_projection",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "validation",
+      "method": "code",
+      "max_score": 15
+    },
+    {
+      "id": "unchanged",
+      "method": "code",
+      "max_score": 5
+    }
+  ],
+  "gates": []
+}
