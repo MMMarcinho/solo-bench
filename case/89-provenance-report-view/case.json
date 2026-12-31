@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "89-provenance-report-view",
+  "task_version": "1.0.0",
+  "title": "观察报告：区分附注来源与正文",
+  "source": {
+    "repository": null,
+    "commit": null,
+    "revision": "synthetic-report-projection-v1",
+    "upstream_commit": "not-applicable",
+    "directory": "starter",
+    "sha256_manifest": "source.sha256.json"
+  },
+  "entrypoint": "TASK.md",
+  "setup": "SETUP.md",
+  "runtime": {
+    "package_manager": "none",
+    "backend_required": false,
+    "credentials_required": false
+  },
+  "evaluation_hooks": [
+    "node project.mjs <snapshot.json>"
+  ]
+}
