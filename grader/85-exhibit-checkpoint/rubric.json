@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "case_id": "85-exhibit-checkpoint",
-  "grader_version": "1.0.0",
+  "grader_version": "1.0.1",
   "criteria": [
     {
       "id": "progress_roundtrip",

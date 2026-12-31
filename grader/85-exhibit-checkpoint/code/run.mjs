@@ -25,7 +25,13 @@ try{
  }else if(g==='replacement'){
  call(p,save(state));const next=edit(s=>{s.step=9;s.workers.splice(1,1,{id:'fir',active:true,position:{x:1,y:2}});s.completed=[{id:'scan',workerId:'fir'}];s.workers[0].position={x:4,y:1};s.labels=[];});check(g,'second save',call(p,save(next)),{ok:true});check(g,'replacement',call(p,load()),{ok:true,state:next});
  }else if(g==='preserve_other'){
- call(p,save(state));const {checkpoint,...rest}=read(p);check(g,'other values',rest,base);const b=bytes(p);call(p,load());check(g,'read only',bytes(p),b);
+ call(p,save(state));const {checkpoint,...rest}=read(p);check(g,'other values',rest,base);
+ // A fresh valid, formatted store tests load independently of the candidate's save serialization.
+ fs.writeFileSync(p,JSON.stringify({...base,checkpoint:state},null,2)+'\n');
+ const past=new Date('2020-01-01T00:00:00Z');fs.utimesSync(p,past,past);
+ const stamp=()=>{try{const st=fs.statSync(p);return {mtimeMs:st.mtimeMs,ino:st.ino}}catch{return null}};
+ const b=bytes(p),metadata=stamp();
+ check(g,'formatted load',call(p,load()),{ok:true,state});check(g,'read only bytes',bytes(p),b);check(g,'read only metadata',stamp(),metadata);
  }else if(g==='identity_geometry'){
  for(const fn of [s=>s.workers[2].position=s.workers[0].position,s=>s.workers[2].id=s.workers[0].id,s=>s.workers[2].position.x=stage.width,s=>s.workers[1].position={x:1,y:1},s=>s.completed[1].id=s.completed[0].id,s=>s.completed[0].workerId='unknown'])err(g,p,save(edit(fn)),state);
  err(g,p,load(),edit(s=>s.workers[2].position=s.workers[0].position));
