@@ -3,7 +3,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 export const sha256=data=>crypto.createHash('sha256').update(data).digest('hex');
 export const statuses=['passed','partial','failed','pending','blocked','not_run'];
-export function fingerprint(directory){const files={};const ignored=new Set(['.git','node_modules','dist','.vite','.cache','coverage','test-results','playwright-report']);function visit(d){for(const e of fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){if(ignored.has(e.name)||e.name==='.DS_Store'||e.name.startsWith('.env')||e.name.endsWith('.log'))continue;const p=path.join(d,e.name);if(e.isSymbolicLink())throw Error('Source symlinks require explicit review; unsupported: '+path.relative(directory,p));if(e.isDirectory())visit(p);else if(e.isFile())files[path.relative(directory,p).split(path.sep).join('/')]=sha256(fs.readFileSync(p));}}visit(directory);return {fingerprint:sha256(JSON.stringify(files)),files};}
+// Pin the former C.UTF-8/en-US traversal order, regardless of the caller's locale.
+// Break collation ties (e.g. canonically equivalent names) by their actual strings.
+const compareNames=(a,b)=>a.localeCompare(b,'en-US')||(a<b?-1:a>b?1:0);
+export function fingerprint(directory){const files={};const ignored=new Set(['.git','node_modules','dist','.vite','.cache','coverage','test-results','playwright-report']);function visit(d){for(const e of fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>compareNames(a.name,b.name))){if(ignored.has(e.name)||e.name==='.DS_Store'||e.name.startsWith('.env')||e.name.endsWith('.log'))continue;const p=path.join(d,e.name);if(e.isSymbolicLink())throw Error('Source symlinks require explicit review; unsupported: '+path.relative(directory,p));if(e.isDirectory())visit(p);else if(e.isFile())files[path.relative(directory,p).split(path.sep).join('/')]=sha256(fs.readFileSync(p));}}visit(directory);return {fingerprint:sha256(JSON.stringify(files)),files};}
 export function emptyCriterion(c,status='not_run',reason='Method not requested'){return {...c,status,score:null,evidence:[],reason};}
 export function validateEnvelope(value,expected,method,rubric){
  if(!expected||!value||!/^([a-f0-9]{64})$/.test(expected.candidate_fingerprint||''))throw Error('Expected candidate fingerprint must be 64 lowercase hex characters');
