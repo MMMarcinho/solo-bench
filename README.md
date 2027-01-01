@@ -80,6 +80,8 @@ node grader/run.mjs --case 01-chatbot --mode agent \
 
 所有路径都输出 `result.json`：版本、用例、本地 source revision、上游 commit、候选 fingerprint、统一 criteria、score、环境和成本/用时元数据。每个 criterion 都用 `id / method / status / score / max_score / evidence / reason`。
 
+候选指纹的目录顺序显式固定为 `en-US` 排序，等价名称以原始字符串顺序区分；launcher 与 code adapter 共用同一实现，避免多语言路径因系统语言不同被误判为不同候选。历史证据仍应保留原样；如果旧版在其他 locale 下生成的指纹不再匹配，请重新运行对应候选以生成新证据，不要手工改写旧指纹。
+
 - `passed / partial / failed`：已有证据，可计分
 - `pending / blocked / not_run`：分数为 `null`
 - Case 01/02：code 65分，agent 35分；缺任何项，`final_score` 都是 `null`

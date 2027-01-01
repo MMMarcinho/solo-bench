@@ -6,6 +6,7 @@ import net from 'node:net';
 import crypto from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {fingerprint} from '../../shared/core.mjs';
 import {isKnownBaselineTypeFailure} from './build-policy.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const root=path.resolve(dir,'../../..');
@@ -25,7 +26,6 @@ if(fs.existsSync(output))throw Error('Output must be a new directory; refusing t
 fs.mkdirSync(output,{recursive:true});
 const started=Date.now();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-function fingerprint(directory){const files={};const ignored=new Set(['.git','node_modules','dist','.vite','.cache','coverage','test-results','playwright-report']);function visit(d){for(const e of fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){if(ignored.has(e.name)||e.name==='.DS_Store'||e.name.startsWith('.env')||e.name.endsWith('.log'))continue;const p=path.join(d,e.name);if(e.isSymbolicLink())throw Error('Symlinks are not accepted in candidate source: '+path.relative(directory,p));if(e.isDirectory())visit(p);else if(e.isFile())files[path.relative(directory,p).split(path.sep).join('/')]=sha(fs.readFileSync(p));}}visit(directory);return {fingerprint:sha(JSON.stringify(files)),files};}
 const source=fingerprint(candidate);
 const result={schema_version:'1.0',case_id:manifest.case_id,task_version:manifest.task_version,grader_version:rubric.grader_version,source_commit:manifest.source.commit,source_revision:manifest.source.revision,upstream_commit:manifest.source.upstream_commit,started_at_utc:new Date(started).toISOString(),candidate:{fingerprint:source.fingerprint,source_file_count:Object.keys(source.files).length},environment:{node:process.version,platform:process.platform,arch:process.arch,browser:null,timezone:'UTC',locale:'zh-CN',browser_mode:'headless Chromium; no physical device'},run_metadata:args['--metadata']?JSON.parse(fs.readFileSync(args['--metadata'],'utf8')):null,checks:[],diagnostics:[],network:{stubbed_urls:[],blocked_urls:[]},limitations:['Manual drawer/visual/accessibility and real-device checks are not inferred from automated results.','Real uploaded FileCard coverage is not present in upstream history; filename-text coverage only.','Candidate code executes locally; this runner is not a security sandbox.']};
 fs.writeFileSync(path.join(output,'candidate.sha256.json'),JSON.stringify(source.files,null,2)+'\n');
