@@ -73,6 +73,14 @@ class CreateCandidateTest(unittest.TestCase):
         (self.starter / 'untracked.txt').touch()
         self.assert_refused('untracked.txt')
 
+    def test_source_link_with_matching_bytes_is_not_copied(self):
+        external = self.repo.parent / 'external.html'
+        external.write_bytes(self.page.read_bytes())
+        self.page.unlink()
+        self.page.symlink_to(external)
+        self.assert_refused('Symbolic link in frozen source')
+        self.assertEqual(external.read_bytes(), b'original')
+
     def test_existing_candidate_not_modified(self):
         self.outside.mkdir()
         keep = self.outside / 'existing.txt'

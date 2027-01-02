@@ -1,6 +1,30 @@
 # Validation summary
 
-This public summary omits local paths, raw logs, screenshots, and archived work. It records the checks completed before the first repository sync on 2026-10-10.
+This public summary omits local paths, raw logs, screenshots, and archived work. Validation results are tied to the scope and revision actually checked; they are not coding-agent leaderboard results.
+
+## 题库整体基线检查
+
+```bash
+python3 tools/verify-source.py --all
+python3 -m unittest discover -s tools -p 'test_*.py'
+```
+
+`--all` 检查具有 `case.json` 的实际题包目录（不含 `00-intro`），逐题输出 JSON，包含题包 ID、缺失/改动文件、额外文件及读取错误；任一题失败时整体非零退出，但其余题仍会检查。符号链接不属于冻结源码，拒绝检查与复制。原有无参数及 `--case ID` 单题用法保持不变。以上检查不运行候选代码、不安装依赖，也不计功能分。
+
+以 [年底整合版本](https://github.com/MMMarcinho/solo-bench/commit/ff865262b856b36b4efb4907c429b96457cf54ef) 的题库为输入，本次整体检查通过 91/91 道题、277/277 个冻结文件；91/91 道题独立候选创建通过，候选文件集合与各自冻结清单一致；工具回归测试 14/14 通过。
+
+## Case 33–91：年底整合验收（2026-12-31）
+
+[整合 PR #60](https://github.com/MMMarcinho/solo-bench/pull/60) 将 31 个独立 PR 的 59 道新题合入主分支。合并前在整合树上完成 59 道冻结源码及候选创建检查，并实际执行 177 次 code 评分：
+
+- 每题两套参考实现均为 100/100，共 118 个满分参考结果。
+- 59 个冻结缺陷起点均低于满分；最终运行无 blocked/null、候选修改或 launcher 诊断。
+- 公共评分测试 48/48、候选工具测试 7/7 通过。原有题目未参与这一次 177 次重跑。
+
+这是评分器校准与整合回归，不是模型成绩。Case 01 仍缺移动端参考答案，Case 02 的 agent 评审未执行，Case 03 尚无评分器，Case 04 的完整 Chromium 正反对照仍未验证。基线源文件检查通过不代表这些缺口已补齐。
+
+## 历史验证（2026-10-10 首次同步前）
+
 
 - `python3 tools/verify-source.py --case 01-chatbot`: 75/75 current source files matched the manifest, including both generated avatars. The Case 01 task remains unsolved in the starter.
 - `python3 tools/verify-source.py --case '02-GPT6 介绍页滚动效果'`: 3/3 starter files matched the manifest.
